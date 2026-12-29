@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "studio": {
+      "command": "bun",
+      "args": ["run", "${PLUGIN_ROOT}/mcp-server.ts", "--data-dir=${PLUGIN_DATA}"],
+      "env": {
+        "MEON_STUDIO_DIR": "${PLUGIN_ROOT}/..",
+        "MEON_STUDIO_PORT": "4390",
+        "NO_PROXY": "127.0.0.1,localhost,::1"
+      }
+    }
+  }
+}

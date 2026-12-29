@@ -1,0 +1,34 @@
+{
+  "name": "meon-studio",
+  "version": "0.1.0",
+  "license": "MIT",
+  "homepage": "https://github.com/heyMeons/meon-studio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/heyMeons/meon-studio.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev:server": "bun --watch server/index.ts",
+    "dev:web": "vite",
+    "build": "vite build",
+    "start": "bun run server/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "@types/js-yaml": "^4.0.9",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.5.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

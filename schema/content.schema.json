@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/heyMeons/meon-studio/schemas/content.schema.json",
+  "title": "Meon Studio Unified 4-Track Content Frontmatter (Astro Content Collections Compatible)",
+  "type": "object",
+  "required": ["collection", "slug", "title", "summary", "tags"],
+  "properties": {
+    "collection": {
+      "type": "string",
+      "enum": ["works", "vibe", "opensource", "articles"]
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "legacySlugs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "subtitle": { "type": "string" },
+    "summary": { "type": "string", "minLength": 1 },
+    "date": { "type": "string" },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "disclosure": { "type": "string" },
+    "featured": { "type": "boolean", "default": false },
+    "sortOrder": { "type": "integer", "minimum": 1 },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "targetSlug"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["references", "applied_in", "related", "series", "planned_extension"]
+          },
+          "targetCollection": {
+            "type": "string",
+            "enum": ["works", "vibe", "opensource", "articles"]
+          },
+          "targetSlug": { "type": "string" },
+          "label": { "type": "string" }
+        }
+      },
+      "default": []
+    },
+    "taxonomy": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32
+    },
+    "affiliate": { "type": "string" },
+    "subMode": { "type": "string" },
+    "role": { "type": "string" },
+    "outcome": { "type": "string" },
+    "stage": { "type": "string" },
+    "series": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "order": { "type": "integer" },
+        "total": { "type": "integer" }
+      }
+    },
+    "brandTokens": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "vibe": {
+      "type": "object",
+      "properties": {
+        "runtime": { "type": "string", "enum": ["html", "react", "canvas"] },
+        "entry": { "type": "string" },
+        "dependencies": { "type": "array", "items": { "type": "string" } },
+        "aspectRatio": { "type": "string" }
+      }
+    },
+    "opensource": {
+      "type": "object",
+      "properties": {
+        "repoUrl": { "type": "string" },
+        "installCmd": { "type": "string" },
+        "version": { "type": "string" },
+        "releaseStatus": { "type": "string", "enum": ["released", "local_ready", "planned"] },
+        "license": { "type": "string" },
+        "skillPath": { "type": "string" }
+      }
+    },
+    "article": {
+      "type": "object",
+      "properties": {
+        "category": { "type": "string" },
+        "readingMinutes": { "type": "integer" }
+      }
+    }
+  }
+}

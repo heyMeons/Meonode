@@ -1,0 +1,385 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 768" width="1240" height="768" fill="none" role="img" aria-label="Meon Studio System Architecture">
+  <defs>
+    <style>
+      .h-title { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-size: 16px; font-weight: 700; fill: #F4F4F5; }
+      .h-sub { font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #A1A1AA; }
+      .zone-num { font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 700; fill: #60A5FA; }
+      .zone-title { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-size: 13px; font-weight: 700; fill: #F4F4F5; }
+      .card-title { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-size: 12.5px; font-weight: 700; fill: #F4F4F5; }
+      .card-sub { font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; fill: #8E8E98; }
+      .body { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-size: 11px; fill: #A1A1AA; }
+      .code { font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; fill: #A1A1AA; }
+      .code-accent { font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #60A5FA; }
+      .tag { font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; font-weight: 600; }
+      .tag-zh { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-size: 10.5px; font-weight: 600; }
+      .legend { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-size: 11px; fill: #A1A1AA; }
+    </style>
+
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#60A5FA"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#8E8E98"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#F87171"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#FBBF24"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Base -->
+  <rect x="0.5" y="0.5" width="1239" height="767" rx="16" fill="#0F0F10" stroke="#27272A"/>
+
+  <!-- Header Bar -->
+  <path d="M1 16 Q1 1 16 1 H1224 Q1239 1 1239 16 V56 H1 Z" fill="#141415"/>
+  <line x1="1" y1="56" x2="1239" y2="56" stroke="#27272A"/>
+
+  <!-- Registration Hairline Ticks (Swiss Proofing Signature, strictly clear of text) -->
+  <g stroke="#52525B" stroke-width="1" opacity="0.6">
+    <path d="M10 12 H16 M13 9 V15"/>
+    <path d="M1224 12 H1230 M1227 9 V15"/>
+    <path d="M10 752 H16 M13 749 V755"/>
+    <path d="M1224 752 H1230 M1227 749 V755"/>
+  </g>
+
+  <!-- Logo Mark -->
+  <g transform="translate(26, 14)">
+    <rect x="0" y="0" width="28" height="28" rx="7" fill="#1F1F23" stroke="#3F3F46"/>
+    <path d="M6.8 20.5V7.5h3.2L14 14.8l4-7.3h3.2v13h-2.9v-7.7l-3.3 5.7h-2l-3.3-5.7v7.7H6.8z" fill="#F5F5F7"/>
+    <circle cx="21.2" cy="7.5" r="2.2" fill="#60A5FA"/>
+  </g>
+  <text x="66" y="28" class="h-title">Meon Studio · 全局内核与受控发布拓扑</text>
+  <text x="66" y="45" class="h-sub">Local-First Agent-CMS Control Plane  ·  127.0.0.1:4390 (Loopback Only)  ·  Bun + SQLite WAL + React 19</text>
+
+  <!-- Legend (Right Header) -->
+  <g transform="translate(790, 22)">
+    <line x1="0" y1="7" x2="26" y2="7" stroke="#60A5FA" stroke-width="2" marker-end="url(#arr-accent)"/>
+    <text x="34" y="11" class="legend">主数据与编译流</text>
+
+    <line x1="132" y1="7" x2="158" y2="7" stroke="#8E8E98" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+    <text x="166" y="11" class="legend">侧向通道 / 规则反哺</text>
+
+    <line x1="292" y1="0" x2="292" y2="14" stroke="#F87171" stroke-width="2" stroke-dasharray="3 2"/>
+    <text x="302" y="11" class="legend">硬性隔离与发版红线</text>
+  </g>
+
+  <!-- Security Boundary Vertical Lines -->
+  <line x1="262" y1="76" x2="262" y2="492" stroke="#4ADE80" stroke-width="1.25" stroke-dasharray="5 4" opacity="0.8"/>
+  <rect x="195" y="65" width="134" height="20" rx="5" fill="#052E16" stroke="#166534"/>
+  <text x="262" y="79" text-anchor="middle" class="tag-zh" fill="#4ADE80">只读边界 · ≤250MB</text>
+
+  <line x1="904" y1="76" x2="904" y2="492" stroke="#F87171" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.9"/>
+  <rect x="828" y="65" width="152" height="20" rx="5" fill="#450A0A" stroke="#991B1B"/>
+  <text x="904" y="79" text-anchor="middle" class="tag-zh" fill="#F87171">发布红线 · Git 互斥锁</text>
+
+  <!-- =================================================================== -->
+  <!-- BAND 1: HETEROGENEOUS SOURCES (READ-ONLY)                           -->
+  <!-- =================================================================== -->
+  <rect x="24" y="94" width="224" height="398" rx="12" fill="#141415" stroke="#27272A"/>
+  <text x="38" y="116" class="zone-num">01</text>
+  <text x="58" y="116" class="zone-title">异构原始素材 (只读)</text>
+
+  <!-- Card 1A -->
+  <rect x="36" y="130" width="200" height="108" rx="8" fill="#19191B" stroke="#3F3F46"/>
+  <text x="48" y="151" class="card-title">本地归档 / 只读存储</text>
+  <text x="48" y="169" class="card-sub">&lt;READONLY_ARCHIVE_DIR&gt;</text>
+  <text x="48" y="187" class="body">设计稿 · PDF · 代码仓 · 文档</text>
+  <rect x="48" y="201" width="116" height="22" rx="5" fill="#052E16" stroke="#166534"/>
+  <text x="106" y="216" text-anchor="middle" class="tag-zh" fill="#4ADE80">100% 原盘只读保护</text>
+
+  <!-- Card 1B -->
+  <rect x="36" y="250" width="200" height="108" rx="8" fill="#19191B" stroke="#3F3F46"/>
+  <text x="48" y="271" class="card-title">Web 投喂 &amp; 预扫队列</text>
+  <text x="48" y="289" class="card-sub">Multipart 上传 · intake_queue</text>
+  <text x="48" y="307" class="body">自动匹配栏目 Skill · 脱敏标记</text>
+  <rect x="48" y="321" width="132" height="22" rx="5" fill="#222225" stroke="#3F3F46"/>
+  <text x="114" y="336" text-anchor="middle" class="tag-zh" fill="#A1A1AA">已转条目双向去重映射</text>
+
+  <!-- Card 1C -->
+  <rect x="36" y="370" width="200" height="108" rx="8" fill="#19191B" stroke="#3F3F46"/>
+  <text x="48" y="391" class="card-title">Antigravity MCP 插件</text>
+  <text x="48" y="409" class="card-sub">global / aux_pane · CSP 隔离</text>
+  <text x="48" y="427" class="body">按需拉起 · 宽限 60s / 空闲 10m</text>
+  <rect x="48" y="441" width="150" height="22" rx="5" fill="#172554" stroke="#1E40AF"/>
+  <text x="123" y="456" text-anchor="middle" class="tag-zh" fill="#60A5FA">零常驻休眠 · 跨 iframe 桥</text>
+
+  <!-- =================================================================== -->
+  <!-- BAND 2: SANDBOX + AGY CLI + QA GATE                                 -->
+  <!-- =================================================================== -->
+  <rect x="276" y="94" width="264" height="398" rx="12" fill="#141415" stroke="#27272A"/>
+  <text x="290" y="116" class="zone-num">02</text>
+  <text x="310" y="116" class="zone-title">单任务沙盒与编排质检</text>
+
+  <!-- Card 2A: Sandbox + agy CLI -->
+  <rect x="288" y="130" width="240" height="174" rx="8" fill="#19191B" stroke="#60A5FA" stroke-width="1.25"/>
+  <text x="300" y="151" class="card-title">单任务隔离沙盒 &amp; agy CLI</text>
+  <text x="300" y="168" class="card-sub">data/jobs/&lt;jobId&gt;/ · 异步非阻塞</text>
+
+  <!-- input/ and workspace/ sub-boxes -->
+  <rect x="300" y="178" width="100" height="52" rx="6" fill="#202024" stroke="#3F3F46"/>
+  <text x="309" y="196" class="code-accent">input/</text>
+  <text x="309" y="211" class="body">只读单向拷贝</text>
+  <text x="309" y="223" class="card-sub">跳过软链 / .git</text>
+
+  <line x1="400" y1="204" x2="414" y2="204" stroke="#60A5FA" stroke-width="1.5" marker-end="url(#arr-accent)"/>
+
+  <rect x="416" y="178" width="100" height="52" rx="6" fill="#202024" stroke="#3F3F46"/>
+  <text x="425" y="196" class="code-accent">workspace/</text>
+  <text x="425" y="211" class="body">唯一可写区</text>
+  <text x="425" y="223" class="card-sub">修订前自动备份</text>
+
+  <!-- agy CLI flags (strictly within 216px width) -->
+  <text x="300" y="248" class="code">--sandbox · --json-schema · --add-dir</text>
+  <text x="300" y="264" class="code">stream-json · --conversation 续接</text>
+  <text x="300" y="280" class="body">超时 15m · SSE Last-Event-ID · 15s 心跳</text>
+  <text x="300" y="295" class="card-sub">禁直改全局 Skill · 产出进化提案入收件箱</text>
+
+  <!-- Down Arrow from 2A to 2B -->
+  <line x1="408" y1="304" x2="408" y2="326" stroke="#60A5FA" stroke-width="1.8" marker-end="url(#arr-accent)"/>
+  <text x="418" y="319" class="card-sub">workspace 预检</text>
+
+  <!-- Card 2B: 4-Layer Deterministic QA -->
+  <rect x="288" y="330" width="240" height="148" rx="8" fill="#19191B" stroke="#3F3F46"/>
+  <text x="300" y="351" class="card-title">四层确定性 QA 门禁 (qa.ts)</text>
+  <text x="300" y="371" class="body">1. Frontmatter Zod 契约与轨道校验</text>
+  <text x="300" y="389" class="body">2. ./assets/* 实存 + Vibe 密钥拦截</text>
+  <text x="300" y="407" class="body">3. preflight-qa.py 6 类预检 (30s)</text>
+  <text x="300" y="425" class="body">4. 区分阻断与警告 · 过检原子落盘</text>
+  <rect x="300" y="440" width="168" height="22" rx="5" fill="#451A03" stroke="#92400E"/>
+  <text x="384" y="455" text-anchor="middle" class="tag-zh" fill="#FBBF24">未过门禁自动标 qa_failed</text>
+
+  <!-- =================================================================== -->
+  <!-- BAND 3: LOCAL CONTROL PLANE CORE (SSOT + SQLITE + REVIEW/LAB/LLMS)  -->
+  <!-- =================================================================== -->
+  <rect x="568" y="94" width="320" height="398" rx="12" fill="#141415" stroke="#27272A"/>
+  <text x="582" y="116" class="zone-num">03</text>
+  <text x="602" y="116" class="zone-title">四轨 SSOT 数据面 + SQLite 控制面</text>
+
+  <!-- Card 3A: SSOT Filesystem -->
+  <rect x="580" y="130" width="286" height="108" rx="8" fill="#19191B" stroke="#60A5FA" stroke-width="1.25"/>
+  <text x="592" y="151" class="card-title">数据面 · 明文文件系统真相 (SSOT)</text>
+  <text x="592" y="168" class="card-sub">data/content/&lt;collection&gt;/&lt;slug&gt;/</text>
+  <!-- 4 Tracks -->
+  <g transform="translate(592, 176)">
+    <rect x="0" y="0" width="56" height="20" rx="4" fill="#172554" stroke="#1E40AF"/>
+    <text x="28" y="14" text-anchor="middle" class="tag" fill="#60A5FA">works</text>
+    <rect x="62" y="0" width="48" height="20" rx="4" fill="#172554" stroke="#1E40AF"/>
+    <text x="86" y="14" text-anchor="middle" class="tag" fill="#60A5FA">vibe</text>
+    <rect x="116" y="0" width="76" height="20" rx="4" fill="#172554" stroke="#1E40AF"/>
+    <text x="154" y="14" text-anchor="middle" class="tag" fill="#60A5FA">opensource</text>
+    <rect x="198" y="0" width="64" height="20" rx="4" fill="#172554" stroke="#1E40AF"/>
+    <text x="230" y="14" text-anchor="middle" class="tag" fill="#60A5FA">articles</text>
+  </g>
+  <text x="592" y="213" class="code">index.mdx · index.html · cover.jpg · assets/</text>
+  <text x="592" y="229" class="body">原子 rename 写盘 · 软删移入 data/trash/</text>
+
+  <!-- Sync Tick between 3A and 3B -->
+  <line x1="723" y1="238" x2="723" y2="254" stroke="#8E8E98" stroke-width="1.3" marker-start="url(#arr-muted)" marker-end="url(#arr-muted)"/>
+
+  <!-- Card 3B: SQLite Control Plane -->
+  <rect x="580" y="256" width="286" height="116" rx="8" fill="#19191B" stroke="#3F3F46"/>
+  <text x="592" y="277" class="card-title">控制面 · SQLite WAL 流程库 (studio.db)</text>
+  <text x="592" y="294" class="card-sub">9 张表 · 5 索引 · busy_timeout 15s · 启动自愈</text>
+  <text x="592" y="313" class="code">items (10态机) · categories · intake_queue</text>
+  <text x="592" y="329" class="code">jobs · job_events · evolution_proposals</text>
+  <text x="592" y="345" class="code">sync_batches · lab_slides · studio_settings</text>
+  <text x="592" y="362" class="body">relations[] 正向入库 · computeBacklinks() 反链</text>
+
+  <!-- Arrow 3B -> 3C -->
+  <line x1="723" y1="372" x2="723" y2="386" stroke="#8E8E98" stroke-width="1.3" marker-end="url(#arr-muted)"/>
+
+  <!-- Card 3C Left & Right: Review + Lab/llms -->
+  <rect x="580" y="388" width="138" height="90" rx="8" fill="#19191B" stroke="#3F3F46"/>
+  <text x="590" y="408" class="card-title">同屏审阅与图谱</text>
+  <text x="590" y="425" class="body">桌面 / 390px 视口</text>
+  <text x="590" y="441" class="body">浅/深主题独立透传</text>
+  <text x="590" y="457" class="body">5 类语义边互链跳转</text>
+  <text x="590" y="471" class="card-sub">vibe iframe 降权隔离</text>
+
+  <rect x="728" y="388" width="138" height="90" rx="8" fill="#19191B" stroke="#3F3F46"/>
+  <text x="738" y="408" class="card-title">Lab &amp; llms*.txt</text>
+  <text x="738" y="425" class="body">/lab/ 独立矩阵配置</text>
+  <text x="738" y="441" class="body">图标字节级漂移比对</text>
+  <text x="738" y="457" class="body">仅导出 published 态</text>
+  <text x="738" y="471" class="card-sub">写盘前强断言拦 PII</text>
+
+  <!-- =================================================================== -->
+  <!-- BAND 4: TWO-STAGE RELEASE GATE & LIVE VERIFIER                      -->
+  <!-- =================================================================== -->
+  <rect x="920" y="94" width="296" height="398" rx="12" fill="#141415" stroke="#27272A"/>
+  <text x="934" y="116" class="zone-num">04</text>
+  <text x="954" y="116" class="zone-title">两段式发布闸门与线上巡检</text>
+
+  <!-- Card 4A: Stage 1 -->
+  <rect x="932" y="130" width="272" height="114" rx="8" fill="#19191B" stroke="#60A5FA" stroke-width="1.25"/>
+  <text x="944" y="151" class="card-title">Stage 1 · 隔离分支打包预检</text>
+  <text x="944" y="168" class="card-sub">content/sync-&lt;ts&gt; · 累计集合对齐</text>
+  <text x="944" y="186" class="body">同步 Items + Lab 图标 + 临时 llms*.txt</text>
+  <text x="944" y="203" class="body">门禁: astro check / build · 配额硬卡</text>
+  <text x="944" y="220" class="code">≤2,000 文件 · 单文件 ≤25MB · ≤1GB</text>
+  <text x="944" y="235" class="card-sub">提交后即切回 main · 任一步失败全量回滚</text>
+
+  <!-- Arrow 4A -> 4B -->
+  <line x1="1068" y1="244" x2="1068" y2="262" stroke="#60A5FA" stroke-width="1.8" marker-end="url(#arr-accent)"/>
+  <text x="1078" y="257" class="card-sub">预检通过 + Diff 审查</text>
+
+  <!-- Card 4B: Stage 2 Slide-to-Confirm -->
+  <rect x="932" y="266" width="272" height="92" rx="8" fill="#19191B" stroke="#F87171" stroke-width="1.25"/>
+  <text x="944" y="287" class="card-title">Stage 2 · 物理滑动过闸发版</text>
+  <!-- Mini Slide-to-Confirm visual schematic -->
+  <rect x="944" y="295" width="248" height="22" rx="6" fill="#450A0A" stroke="#991B1B"/>
+  <rect x="946" y="297" width="212" height="18" rx="4" fill="#F87171" opacity="0.18"/>
+  <rect x="1142" y="297" width="18" height="18" rx="4" fill="#F87171"/>
+  <path d="M1148 302 L1153 306 L1148 310" stroke="#0F0F10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1044" y="310" text-anchor="middle" class="tag" fill="#F87171">Slide-to-Confirm ≥ 88%</text>
+  <text x="944" y="333" class="body">防竞态二次复检 + 上线红线检查</text>
+  <text x="944" y="349" class="code">merge --no-ff → push origin/main</text>
+
+  <!-- Arrow 4B -> 4C -->
+  <line x1="1068" y1="358" x2="1068" y2="376" stroke="#F87171" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <text x="1078" y="371" class="card-sub">同步 published 态</text>
+
+  <!-- Card 4C: Public Static Site + Verifier -->
+  <rect x="932" y="380" width="272" height="98" rx="8" fill="#19191B" stroke="#3F3F46"/>
+  <text x="944" y="401" class="card-title">公网静态站 &amp; 多维线上巡检</text>
+  <text x="944" y="418" class="card-sub">&lt;YOUR_SITE_REPO&gt; · site-verifier.ts</text>
+  <text x="944" y="436" class="body">四维核验: manifest / dist / git / 远端探测</text>
+  <text x="944" y="452" class="body">5 级归因 · 同源只读挂载 /site-live &amp; /lab/</text>
+  <text x="944" y="468" class="card-sub">30s 缓存 · 并发 4 · DNS 复核 2s · 防伪 404</text>
+
+  <!-- =================================================================== -->
+  <!-- INTER-BAND MAIN FLOW ARROWS                                         -->
+  <!-- =================================================================== -->
+  <!-- Band 1 -> Band 2 (Input to Sandbox) -->
+  <path d="M 236 184 H 250 V 204 H 284" stroke="#60A5FA" stroke-width="2" marker-end="url(#arr-accent)"/>
+  <path d="M 236 304 H 250 V 204" stroke="#60A5FA" stroke-width="1.6"/>
+  <path d="M 236 424 H 250 V 204" stroke="#8E8E98" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+  <!-- Band 2 QA -> Band 3 SSOT + SQLite -->
+  <path d="M 528 404 H 554 V 184 H 576" stroke="#60A5FA" stroke-width="2" marker-end="url(#arr-accent)"/>
+  <path d="M 554 314 H 576" stroke="#60A5FA" stroke-width="1.8" marker-end="url(#arr-accent)"/>
+
+  <!-- Band 3 Collector Bus -> Band 4 Stage 1 (Crossing Redline) -->
+  <path d="M 866 184 H 928" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arr-accent)"/>
+  <path d="M 866 314 H 880 V 184" stroke="#60A5FA" stroke-width="1.5"/>
+  <path d="M 866 428 H 880 V 314" stroke="#60A5FA" stroke-width="1.5"/>
+
+  <!-- Live Drift Feedback Arrow: Band 4 Verifier -> Band 3 -->
+  <path d="M 932 454 H 870" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
+  <rect x="876" y="460" width="56" height="18" rx="4" fill="#451A03" stroke="#92400E"/>
+  <text x="904" y="473" text-anchor="middle" class="tag-zh" fill="#FBBF24">漂移回传</text>
+
+  <!-- =================================================================== -->
+  <!-- PANEL 05: SKILL ANTI-BLOAT EVOLUTION LOOP                           -->
+  <!-- =================================================================== -->
+  <rect x="24" y="544" width="856" height="186" rx="12" fill="#141415" stroke="#27272A"/>
+  <text x="40" y="566" class="zone-num">05</text>
+  <text x="60" y="566" class="zone-title">Skill 防膨胀自我进化闭环 (server/evolution.ts)</text>
+  <text x="364" y="566" class="card-sub">Detect → Cluster → Backup → Anti-Bloat Merge → Diff &amp; Rollback</text>
+
+  <!-- Step 1 -->
+  <rect x="40" y="588" width="148" height="126" rx="8" fill="#19191B" stroke="#3F3F46"/>
+  <text x="52" y="609" class="card-title">1. 提案入库</text>
+  <text x="52" y="627" class="code-accent">evolutionProposals</text>
+  <text x="52" y="647" class="body">仅在任务沙盒内试炼</text>
+  <text x="52" y="664" class="body">严禁直改全局 Skill</text>
+  <text x="52" y="684" class="card-sub">支持手工定向登记</text>
+  <text x="52" y="700" class="card-sub">默认指向 references/</text>
+
+  <line x1="188" y1="651" x2="205" y2="651" stroke="#8E8E98" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+
+  <!-- Step 2 -->
+  <rect x="209" y="588" width="148" height="126" rx="8" fill="#19191B" stroke="#3F3F46"/>
+  <text x="221" y="609" class="card-title">2. 语义聚类降噪</text>
+  <text x="221" y="627" class="code-accent">7 规则 + SHA-1 兜底</text>
+  <text x="221" y="647" class="body">分档: must / optional</text>
+  <text x="221" y="664" class="body">噪音项标 skip 防膨胀</text>
+  <text x="221" y="684" class="card-sub">双栏对比改前 / 改后</text>
+  <text x="221" y="700" class="card-sub">支持一键清理忽略项</text>
+
+  <line x1="357" y1="651" x2="374" y2="651" stroke="#8E8E98" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+
+  <!-- Step 3 -->
+  <rect x="378" y="588" width="148" height="126" rx="8" fill="#19191B" stroke="#3F3F46"/>
+  <text x="390" y="609" class="card-title">3. 串行全量冷备</text>
+  <text x="390" y="627" class="code-accent">backups/skills/</text>
+  <text x="390" y="647" class="body">按 skillId 互斥排队</text>
+  <text x="390" y="664" class="body">杜绝并发覆写冲突</text>
+  <text x="390" y="684" class="card-sub">202 Accepted 异步</text>
+  <text x="390" y="700" class="card-sub">完整目录快照留底</text>
+
+  <line x1="526" y1="651" x2="543" y2="651" stroke="#8E8E98" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+
+  <!-- Step 4 -->
+  <rect x="547" y="588" width="148" height="126" rx="8" fill="#19191B" stroke="#60A5FA" stroke-width="1.25"/>
+  <text x="559" y="609" class="card-title">4. 防膨胀合并</text>
+  <text x="559" y="627" class="code-accent">agy CLI · 8m 超时</text>
+  <text x="559" y="647" class="body">遵循进化协议去重合并</text>
+  <text x="559" y="664" class="body">监控文件数与总行数</text>
+  <text x="559" y="684" class="card-sub">5 阶段 SSE 实时推送</text>
+  <text x="559" y="700" class="card-sub">异常自动还原快照</text>
+
+  <line x1="695" y1="651" x2="712" y2="651" stroke="#60A5FA" stroke-width="1.6" marker-end="url(#arr-accent)"/>
+
+  <!-- Step 5 -->
+  <rect x="716" y="588" width="148" height="126" rx="8" fill="#19191B" stroke="#3F3F46"/>
+  <text x="728" y="609" class="card-title">5. 留证与回滚</text>
+  <text x="728" y="627" class="code-accent">diff -ruN 审计</text>
+  <text x="728" y="647" class="body">真实 unified diff 入库</text>
+  <text x="728" y="664" class="body">历史快照一键还原</text>
+  <text x="728" y="684" class="card-sub">级联回滚同 Skill 后继</text>
+  <text x="728" y="700" class="card-sub">同样走 skillId 串行锁</text>
+
+  <!-- =================================================================== -->
+  <!-- CORRIDOR ROUTING ARROWS (Drawn AFTER Panel 05, landing cleanly on   -->
+  <!-- Panel 05 top edge y=544 — ZERO overlaps with Panel 05 header!)      -->
+  <!-- =================================================================== -->
+  <!-- Band 2 -> Panel 05 (evolutionProposals[]) -->
+  <path d="M 332 492 V 518 H 114 V 540" stroke="#8E8E98" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+  <rect x="136" y="507" width="174" height="22" rx="5" fill="#19191B" stroke="#3F3F46"/>
+  <text x="223" y="522" text-anchor="middle" class="code">evolutionProposals[] 入库</text>
+
+  <!-- Panel 05 -> Band 2 (Feedback loop to next agy runs) -->
+  <path d="M 790 544 V 518 H 474 V 496" stroke="#60A5FA" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-accent)"/>
+  <rect x="524" y="507" width="218" height="22" rx="5" fill="#172554" stroke="#1E40AF"/>
+  <text x="633" y="522" text-anchor="middle" class="tag-zh" fill="#60A5FA">生效规则反哺 ~/.gemini/config/skills</text>
+
+  <!-- =================================================================== -->
+  <!-- PANEL 06: SECURITY BASELINE & BOUNDARIES                            -->
+  <!-- =================================================================== -->
+  <rect x="904" y="544" width="312" height="186" rx="12" fill="#141415" stroke="#27272A"/>
+  <text x="920" y="566" class="zone-num">06</text>
+  <text x="940" y="566" class="zone-title">全局安全与零泄漏护栏</text>
+
+  <g transform="translate(920, 584)">
+    <!-- Row 1 -->
+    <rect x="0" y="0" width="280" height="29" rx="6" fill="#19191B" stroke="#27272A"/>
+    <rect x="6" y="5" width="66" height="19" rx="4" fill="#052E16" stroke="#166534"/>
+    <text x="39" y="18" text-anchor="middle" class="tag-zh" fill="#4ADE80">回环独占</text>
+    <text x="80" y="18" class="body">仅绑 127.0.0.1，绝不暴露 0.0.0.0</text>
+
+    <!-- Row 2 -->
+    <rect x="0" y="34" width="280" height="29" rx="6" fill="#19191B" stroke="#27272A"/>
+    <rect x="6" y="39" width="66" height="19" rx="4" fill="#172554" stroke="#1E40AF"/>
+    <text x="39" y="52" text-anchor="middle" class="tag-zh" fill="#60A5FA">CSRF 校验</text>
+    <text x="80" y="52" class="body">写请求强验 Host / Origin / Referer</text>
+
+    <!-- Row 3 -->
+    <rect x="0" y="68" width="280" height="29" rx="6" fill="#19191B" stroke="#27272A"/>
+    <rect x="6" y="73" width="66" height="19" rx="4" fill="#451A03" stroke="#92400E"/>
+    <text x="39" y="86" text-anchor="middle" class="tag-zh" fill="#FBBF24">防穿越 403</text>
+    <text x="80" y="86" class="body">assertInside + realpathSync 双收敛</text>
+
+    <!-- Row 4 -->
+    <rect x="0" y="102" width="280" height="29" rx="6" fill="#19191B" stroke="#27272A"/>
+    <rect x="6" y="107" width="66" height="19" rx="4" fill="#450A0A" stroke="#991B1B"/>
+    <text x="39" y="120" text-anchor="middle" class="tag-zh" fill="#F87171">隐私零外泄</text>
+    <text x="80" y="120" class="body">llms PII 断言拦截 · 审阅备注仅留本地</text>
+  </g>
+
+  <!-- Footer Micro Scale -->
+  <text x="28" y="753" class="card-sub">MEON STUDIO · 56 REST/SSE ENDPOINTS · 10 DOMAINS · 9 SQLITE TABLES · ZERO CLOUD CMS DEPENDENCIES</text>
+  <text x="1212" y="753" text-anchor="end" class="card-sub">Made by Meon · meon.uno</text>
+</svg>

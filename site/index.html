@@ -1,0 +1,1482 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meon Studio — 本地优先的 Agent-CMS 控制面</title>
+  <meta name="description" content="仅运行于 127.0.0.1:4390。把零散本地素材经只读沙盒编译、四层质检与 Skill 受控进化，再滑过物理闸门安全上线。">
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    document.documentElement.classList.add("js-ready");
+  </script>
+</head>
+<body id="top">
+
+  <!-- ===== 1. Floating Shrinking Nav ===== -->
+  <nav class="site-nav" data-nav aria-label="页面主导航">
+    <div class="nav-bar" data-nav-bar>
+      <a class="nav-logo" href="#top" data-logo-link aria-label="Meon Studio 返回顶部">
+        <span class="nav-logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 128 128" width="32" height="32" fill="none">
+            <g class="logo-frame">
+              <rect x="14" y="14" width="100" height="100" rx="24" fill="#1a1a18"/>
+              <path d="M38 88V40h11.5L64 66.5 78.5 40H90v48H79.5V59.5L67.6 80.5h-7.2L48.5 59.5V88H38z" fill="#fcfcfb"/>
+            </g>
+            <circle class="logo-dot" cx="90" cy="40" r="6" fill="#2563eb"/>
+          </svg>
+        </span>
+        <span class="nav-brand-name">Meon Studio</span>
+      </a>
+
+      <div class="nav-right">
+        <div class="nav-links">
+          <a class="nav-link" href="#skill">转译原理</a>
+          <a class="nav-link" href="#workflow">调度管理</a>
+          <a class="nav-link" href="#gate">安全闸门</a>
+          <a class="nav-link" href="#faq">常见问题</a>
+        </div>
+
+        <a
+          class="button-009"
+          data-download-link
+          data-squircle="12"
+          href="https://github.com/heyMeons/meon-studio/releases"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="button-009-icon button-009-icon--in" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 11.5L11.5 4.5"/>
+              <path d="M5.5 4.5h6v6"/>
+            </svg>
+          </span>
+          <span class="button-009-label">前往 GitHub 下载</span>
+          <span class="button-009-icon button-009-icon--out" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 11.5L11.5 4.5"/>
+              <path d="M5.5 4.5h6v6"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== 2. Composite Paper-White Stage (Hero + Workbench + Physics Funnel) ===== -->
+  <div class="page-gutter page-gutter--top">
+    <header class="hero-stage" data-bookmark>
+      <!-- 1A. Hero Declaration -->
+      <section class="hero-section" aria-labelledby="hero-heading">
+        <div class="hero-badge" data-squircle="10">
+          <svg class="hero-badge-stars" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path class="star-big" d="M6.5 1.5L7.8 5.2L11.5 6.5L7.8 7.8L6.5 11.5L5.2 7.8L1.5 6.5L5.2 5.2L6.5 1.5Z" fill="currentColor"/>
+            <path class="star-small" d="M12.5 9.2L13.2 11.1L15.1 11.8L13.2 12.5L12.5 14.4L11.8 12.5L9.9 11.8L11.8 11.1L12.5 9.2Z" fill="#2563eb"/>
+          </svg>
+          <span>Local-First Agent-CMS</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-heading">
+          <span class="hero-line">让 AI 打理你的网站</span>
+          <span class="hero-line">
+            这次<span class="mark"><span class="mark-fill" aria-hidden="true"></span><span class="mark-text">绝不翻车</span></span>
+          </span>
+        </h1>
+
+        <p class="hero-sub">
+          专为 Agent 时代打造的本地 CMS 控制面板，<br class="br-desktop">现已实操驱动 <a class="hero-live-link" href="https://meon.uno" target="_blank" rel="noopener noreferrer">meon.uno</a> <span class="nowrap">全站内容管理与发版。</span>
+        </p>
+
+        <div class="hero-capsule">
+          <div class="hero-capsule-cmd">
+            <span class="cmd-prompt" aria-hidden="true">$</span>
+            <code class="cmd-code">bun run start</code>
+            <button
+              type="button"
+              class="capsule-copy-btn"
+              data-copy="bun run start"
+              aria-label="复制启动命令 bun run start"
+            >复制</button>
+          </div>
+          <a
+            class="hero-primary-btn"
+            data-download-link
+            data-squircle="10"
+            href="https://github.com/heyMeons/meon-studio/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+          >前往 GitHub 下载 ↗</a>
+        </div>
+
+        <p class="hero-skill-note">
+          <span class="nowrap">核心转译引擎</span>
+          <a
+            class="hero-skill-link"
+            data-skill-repo-link
+            href="https://github.com/heyMeons/meon-portfolio-case"
+            target="_blank"
+            rel="noopener noreferrer"
+          ><code class="hero-skill-code">meon-portfolio-case</code> <span class="nowrap">已独立开源，</span><span class="nowrap">支持单独获取 →</span></a>
+        </p>
+      </section>
+
+      <!-- 1B. Built-In High-Fidelity Meon Studio Workbench Cockpit -->
+      <section class="workbench-wrap" aria-label="Meon Studio 单线发布流工作台交互模拟舱">
+        <div class="squircle-outline squircle-outline--wb" data-squircle="21">
+          <div class="workbench" data-workbench data-squircle="20">
+            <!-- Subtle Window Top Strip -->
+            <div class="wb-topbar">
+              <div class="wb-topbar-left">
+                <img class="wb-topbar-logo" src="./assets/logo.svg" alt="" width="20" height="20">
+                <span class="wb-topbar-title">Meon Studio</span>
+                <span class="wb-loopback-pill">
+                  <span class="dot dot--ok" aria-hidden="true"></span>
+                  <span class="mono">127.0.0.1:4390</span>
+                </span>
+              </div>
+
+              <div class="wb-topbar-right">
+                <span class="wb-demo-hint">脱敏演示数据集</span>
+                <button type="button" class="wb-replay-btn" data-palette-replay>重播指令演示</button>
+              </div>
+            </div>
+
+            <div class="wb-body">
+              <!-- Authentic 12/29 Single-Line Sidebar (224px, zero group headers) -->
+              <aside class="wb-sidebar" aria-label="单线发布流工位">
+                <nav class="wb-nav">
+                  <button type="button" class="wb-nav-item" data-station="intake" aria-pressed="false">
+                    <span class="wb-nav-left">
+                      <svg class="wb-nav-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+                        <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+                        <path d="M9 15h6M12 12v6"/>
+                      </svg>
+                      <span>新建 / 导入</span>
+                    </span>
+                    <span class="wb-count">2</span>
+                  </button>
+
+                  <div class="wb-nav-group">
+                    <button type="button" class="wb-nav-item is-active" data-station="library" aria-pressed="true">
+                      <span class="wb-nav-left">
+                        <svg class="wb-nav-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>
+                        </svg>
+                        <span>文章库</span>
+                      </span>
+                      <span class="wb-count">4</span>
+                    </button>
+
+                    <div class="wb-tree" aria-label="文章分类计数">
+                      <div class="wb-tree-row"><span>系统设计</span><span class="wb-tree-n">1</span></div>
+                      <div class="wb-tree-row"><span>开源工具</span><span class="wb-tree-n">1</span></div>
+                      <div class="wb-tree-row"><span>交互实验</span><span class="wb-tree-n">1</span></div>
+                      <div class="wb-tree-row"><span>工程笔记</span><span class="wb-tree-n">1</span></div>
+                    </div>
+                  </div>
+
+                  <button type="button" class="wb-nav-item" data-station="lab" aria-pressed="false">
+                    <span class="wb-nav-left">
+                      <svg class="wb-nav-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/>
+                        <path d="M8.5 2h7"/>
+                      </svg>
+                      <span>Lab 页面</span>
+                    </span>
+                    <span class="wb-nav-right">
+                      <span class="dot dot--warn" aria-hidden="true"></span>
+                      <span class="wb-count">3</span>
+                    </span>
+                  </button>
+
+                  <a class="wb-nav-item wb-nav-item--link" href="#gate" title="跳转至下方两段式安全闸门">
+                    <span class="wb-nav-left">
+                      <svg class="wb-nav-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m22 2-7 20-4-9-9-4Z"/>
+                        <path d="M22 2 11 13"/>
+                      </svg>
+                      <span>待部署</span>
+                    </span>
+                    <span class="wb-nav-right">
+                      <span class="dot dot--ok" aria-hidden="true"></span>
+                      <span class="wb-count wb-count--accent">2</span>
+                    </span>
+                  </a>
+
+                  <button type="button" class="wb-nav-item" data-station="live" aria-pressed="false">
+                    <span class="wb-nav-left">
+                      <svg class="wb-nav-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+                        <path d="M2 12h20"/>
+                      </svg>
+                      <span>已上线</span>
+                    </span>
+                    <span class="wb-nav-right">
+                      <span class="dot dot--warn" aria-hidden="true"></span>
+                      <span class="wb-count">4</span>
+                    </span>
+                  </button>
+                </nav>
+
+                <div class="wb-sidebar-footer">
+                  <a class="wb-nav-item wb-nav-item--link" href="#gate" data-jump-evolution title="查看下方 Skill 受控进化">
+                    <span class="wb-nav-left">
+                      <svg class="wb-nav-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="21" x2="14" y1="4" y2="4"/>
+                        <line x1="10" x2="3" y1="4" y2="4"/>
+                        <line x1="21" x2="12" y1="12" y2="12"/>
+                        <line x1="8" x2="3" y1="12" y2="12"/>
+                        <line x1="21" x2="16" y1="20" y2="20"/>
+                        <line x1="12" x2="3" y1="20" y2="20"/>
+                        <line x1="14" x2="14" y1="2" y2="6"/>
+                        <line x1="8" x2="8" y1="10" y2="14"/>
+                        <line x1="16" x2="16" y1="18" y2="22"/>
+                      </svg>
+                      <span>Skill 进化</span>
+                    </span>
+                    <span class="wb-count wb-count--warn">2</span>
+                  </a>
+
+                  <div class="wb-status-foot">
+                    <span class="dot dot--ok" aria-hidden="true"></span>
+                    <span class="mono">127.0.0.1:4390 就绪</span>
+                  </div>
+                </div>
+              </aside>
+
+              <!-- Right Main Stage (4 Stations + Live Floating Command Palette) -->
+              <div class="wb-main">
+                <!-- Station 1: Library & Proofing Inspector (Default Active) -->
+                <div class="wb-station-view wb-station-view--library" data-station-view="library">
+                  <div class="wb-doc-list" role="listbox" aria-label="脱敏文章列表">
+                    <div class="wb-pane-head">
+                      <span class="wb-pane-title">文章库</span>
+                      <span class="wb-pane-meta tabular">4 篇</span>
+                    </div>
+
+                    <button type="button" class="wb-doc-item is-active" data-article-id="works/atlas-grid-engine" role="option" aria-selected="true">
+                      <div class="wb-doc-top">
+                        <span class="wb-doc-title">网格排版引擎与多端标注</span>
+                        <span class="dot dot--ok" aria-hidden="true"></span>
+                      </div>
+                      <span class="wb-doc-slug mono">works/atlas-grid-engine</span>
+                      <span class="wb-doc-meta">系统设计 · QA 通过 · 14 资产</span>
+                    </button>
+
+                    <button type="button" class="wb-doc-item" data-article-id="opensource/mono-keymap" role="option" aria-selected="false">
+                      <div class="wb-doc-top">
+                        <span class="wb-doc-title">MonoKeymap 固件调试器</span>
+                        <span class="dot dot--warn" aria-hidden="true"></span>
+                      </div>
+                      <span class="wb-doc-slug mono">opensource/mono-keymap</span>
+                      <span class="wb-doc-meta">开源工具 · 线上漂移对齐 · 9 资产</span>
+                    </button>
+
+                    <button type="button" class="wb-doc-item" data-article-id="vibe/kinetic-proof-grid" role="option" aria-selected="false">
+                      <div class="wb-doc-top">
+                        <span class="wb-doc-title">光学校样网格：动态实验</span>
+                        <span class="dot dot--danger" aria-hidden="true"></span>
+                      </div>
+                      <span class="wb-doc-slug mono">vibe/kinetic-proof-grid</span>
+                      <span class="wb-doc-meta">交互实验 · 缺独立预览页</span>
+                    </button>
+
+                    <button type="button" class="wb-doc-item" data-article-id="articles/local-control-plane" role="option" aria-selected="false">
+                      <div class="wb-doc-top">
+                        <span class="wb-doc-title">本地优先内容控制面笔记</span>
+                        <span class="dot dot--ok" aria-hidden="true"></span>
+                      </div>
+                      <span class="wb-doc-slug mono">articles/local-control-plane</span>
+                      <span class="wb-doc-meta">工程笔记 · QA 通过 · 5 资产</span>
+                    </button>
+                  </div>
+
+                  <div class="wb-inspector">
+                    <div class="wb-inspector-bar">
+                      <div class="wb-tabs" role="tablist" aria-label="审阅校样台视图">
+                        <button type="button" class="wb-tab is-active" data-inspector-tab="preview" role="tab" aria-selected="true">预览</button>
+                        <button type="button" class="wb-tab" data-inspector-tab="relations" role="tab" aria-selected="false">双向互链</button>
+                        <button type="button" class="wb-tab" data-inspector-tab="qa" role="tab" aria-selected="false">质检</button>
+                      </div>
+
+                      <div class="wb-controls">
+                        <button type="button" class="wb-ctrl is-active" data-viewport="desktop" aria-pressed="true">桌面</button>
+                        <button type="button" class="wb-ctrl" data-viewport="mobile" aria-pressed="false">390px</button>
+                        <button type="button" class="wb-ctrl wb-ctrl--theme" data-canvas-theme="light" aria-pressed="false">画布：浅色</button>
+                      </div>
+                    </div>
+
+                    <div class="wb-inspector-content">
+                      <!-- Sub-panel: Preview -->
+                      <div class="wb-insp-panel" data-inspector-panel="preview">
+                        <div class="wb-canvas-stage">
+                          <article class="wb-proof-canvas" data-preview-canvas data-active-viewport="desktop" data-theme="light">
+                            <div class="proof-meta-row">
+                              <span class="proof-slug mono" data-preview-slug>works/atlas-grid-engine/index.html</span>
+                              <span class="proof-pill proof-pill--ok" data-preview-caption>4px 栅格 · R_in = max(4px, R_out - pad)</span>
+                            </div>
+                            <h3 class="proof-title" data-preview-title>网格排版引擎与多端响应式标注</h3>
+                            <p class="proof-excerpt" data-preview-summary>面向设计系统团队的确定性排版引擎：将 4px 栅格标尺、同心圆角与断点标注编译为单一结构化规范。</p>
+
+                            <div class="proof-metrics" data-preview-metrics>
+                              <div class="wb-metric-cell">
+                                <span class="wb-metric-k">栅格基数</span>
+                                <strong class="wb-metric-v tabular">4px / 12 列</strong>
+                              </div>
+                              <div class="wb-metric-cell">
+                                <span class="wb-metric-k">本地资产</span>
+                                <strong class="wb-metric-v tabular">14 个文件</strong>
+                              </div>
+                              <div class="wb-metric-cell">
+                                <span class="wb-metric-k">字阶反差</span>
+                                <strong class="wb-metric-v tabular">3.73× 桌面</strong>
+                              </div>
+                            </div>
+
+                            <div class="proof-wireframe" aria-hidden="true">
+                              <div class="proof-wire-bar proof-wire-bar--wide"></div>
+                              <div class="proof-wire-grid">
+                                <div class="proof-wire-block proof-wire-block--accent"></div>
+                                <div class="proof-wire-block"></div>
+                                <div class="proof-wire-block"></div>
+                              </div>
+                            </div>
+
+                            <div class="proof-qa-foot">
+                              <span class="dot dot--ok" aria-hidden="true"></span>
+                              <span data-preview-qa-note>QA 四层校验通过 · 上下文可续接 (conv_9a4f)</span>
+                            </div>
+                          </article>
+                        </div>
+                      </div>
+
+                      <!-- Sub-panel: Relations -->
+                      <div class="wb-insp-panel" data-inspector-panel="relations" hidden>
+                        <div class="wb-relations-box">
+                          <div class="wb-rel-heading">双向知识图谱（正向边持久化于 SSOT · 反向边实时聚合，点击直跳）</div>
+                          <div class="wb-rel-list" data-relations-list>
+                            <button type="button" class="wb-rel-row" data-jump-article="opensource/mono-keymap">
+                              <span class="wb-rel-dir">引用了</span>
+                              <span class="wb-rel-type">applied_in</span>
+                              <span class="wb-rel-slug">opensource/mono-keymap</span>
+                              <span class="wb-rel-note">复用键位标注网格</span>
+                            </button>
+                            <button type="button" class="wb-rel-row" data-jump-article="vibe/kinetic-proof-grid">
+                              <span class="wb-rel-dir">引用了</span>
+                              <span class="wb-rel-type">related</span>
+                              <span class="wb-rel-slug">vibe/kinetic-proof-grid</span>
+                              <span class="wb-rel-note">同源排版基线</span>
+                            </button>
+                            <button type="button" class="wb-rel-row" data-jump-article="articles/local-control-plane">
+                              <span class="wb-rel-dir">被引用</span>
+                              <span class="wb-rel-type">references</span>
+                              <span class="wb-rel-slug">articles/local-control-plane</span>
+                              <span class="wb-rel-note">架构实证引用</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Sub-panel: QA -->
+                      <div class="wb-insp-panel" data-inspector-panel="qa" hidden>
+                        <div class="wb-qa-list" data-qa-list>
+                          <div class="wb-qa-row">
+                            <span class="wb-qa-badge is-ok">通过</span>
+                            <span class="wb-qa-layer">Layer 1 · FrontmatterSchema (Zod)</span>
+                            <span class="wb-qa-detail">字段与 taxonomy ≤ 32 合法</span>
+                          </div>
+                          <div class="wb-qa-row">
+                            <span class="wb-qa-badge is-ok">通过</span>
+                            <span class="wb-qa-layer">Layer 2 · ./assets/* 资产完整性</span>
+                            <span class="wb-qa-detail">14 / 14 文件实存，无断链</span>
+                          </div>
+                          <div class="wb-qa-row">
+                            <span class="wb-qa-badge is-ok">通过</span>
+                            <span class="wb-qa-layer">Layer 3 · preflight-qa.py 跨篇预检</span>
+                            <span class="wb-qa-detail">外壳与 7 级 --cms-fs-* 通过</span>
+                          </div>
+                          <div class="wb-qa-row">
+                            <span class="wb-qa-badge is-ok">通过</span>
+                            <span class="wb-qa-layer">Layer 4 · 脱敏与密钥防泄密</span>
+                            <span class="wb-qa-detail">0 敏感路径 · 0 硬编码密钥</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Floating Live-Demo Command Palette (Scoped to Right Inspector Pane) -->
+                    <div class="demo-palette" data-demo-palette role="region" aria-label="续接上下文修订实时演示浮层">
+                      <div class="palette-input-row">
+                        <svg class="palette-cmd-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <circle cx="11" cy="11" r="7"/>
+                          <path d="m20 20-3.5-3.5"/>
+                        </svg>
+                        <div class="palette-input-text">
+                          <span class="palette-typed" data-palette-typed>把桌面与 390px 移动端的栅格注释对齐，并复查跨篇反链</span>
+                          <span class="palette-caret" aria-hidden="true"></span>
+                        </div>
+                        <button type="button" class="palette-close" data-palette-close aria-label="收起演示浮层">收起</button>
+                      </div>
+
+                      <div class="palette-chips-row">
+                        <span class="palette-chips-label">已解析</span>
+                        <div class="palette-chips" data-palette-chips>
+                          <span class="palette-chip is-in">resume: conv_9a4f</span>
+                          <span class="palette-chip is-in">4层 QA 通过</span>
+                          <span class="palette-chip is-in">relations: 2 双向互链</span>
+                        </div>
+                      </div>
+
+                      <div class="palette-results" data-palette-results>
+                        <div class="palette-result is-in">
+                          <span class="palette-result-slug">works/atlas-grid-engine</span>
+                          <span class="palette-result-desc">桌面 / 390px 栅格注释已对齐</span>
+                          <span class="palette-result-badge is-ok">PASS</span>
+                        </div>
+                        <div class="palette-result is-in">
+                          <span class="palette-result-slug">opensource/mono-keymap</span>
+                          <span class="palette-result-desc">applied_in 双向反链实存有效</span>
+                          <span class="palette-result-badge is-accent">2 互链</span>
+                        </div>
+                        <div class="palette-result is-in">
+                          <span class="palette-result-slug">preflight-qa.py</span>
+                          <span class="palette-result-desc">14/14 资产与 7 级字阶 0 阻断</span>
+                          <span class="palette-result-badge is-ok">0 错</span>
+                        </div>
+                      </div>
+
+                      <div class="palette-foot">
+                        <span>点击左侧任意工位或顶部控件，即刻切换自由实操</span>
+                        <span class="mono">Esc 收起</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Station 2: Intake & Read-Only Sandbox Stream -->
+                <div class="wb-station-view wb-station-view--intake" data-station-view="intake" hidden>
+                  <div class="wb-intake-grid">
+                    <div class="wb-intake-left">
+                      <div class="wb-pane-head">
+                        <span class="wb-pane-title">只读素材投喂</span>
+                        <span class="pill-tag pill-tag--ok">原盘只读保护</span>
+                      </div>
+
+                      <div class="wb-field">
+                        <div class="wb-field-label">源目录（单向拷贝至任务沙盒 input/ · 上限 250 MB）</div>
+                        <div class="wb-path-box mono">/Volumes/NAS-ReadOnly/archive/atlas-grid-engine</div>
+                      </div>
+
+                      <div class="wb-field">
+                        <div class="wb-field-label">内容轨道（自动绑定对应 Skill 规范）</div>
+                        <div class="wb-track-row">
+                          <span class="wb-track-chip is-selected">works · 系统案例</span>
+                          <span class="wb-track-chip">opensource · 开源工具</span>
+                          <span class="wb-track-chip">vibe · 交互实验</span>
+                          <span class="wb-track-chip">articles · 工程笔记</span>
+                        </div>
+                      </div>
+
+                      <div class="wb-field">
+                        <div class="wb-field-label">编排指令</div>
+                        <div class="wb-path-box">按网格排版引擎实证结构编译 index.mdx 与独立预览页，提取跨篇反链并输出脱敏说明。</div>
+                      </div>
+                    </div>
+
+                    <div class="wb-intake-right">
+                      <div class="wb-pane-head">
+                        <span class="wb-pane-title">stream-json 实时阶段转译</span>
+                        <span class="wb-pane-meta mono tabular">耗时 4.2s</span>
+                      </div>
+
+                      <ol class="wb-stage-list">
+                        <li class="wb-stage-item is-done"><span class="dot dot--ok"></span><span>01 只读拷贝源盘素材（18.4 MB · 跳过软链与 .git）</span></li>
+                        <li class="wb-stage-item is-done"><span class="dot dot--ok"></span><span>02 启动隔离沙盒 agy --no-server --sandbox</span></li>
+                        <li class="wb-stage-item is-done"><span class="dot dot--ok"></span><span>03 编译结构化 index.mdx 与响应式预览页</span></li>
+                        <li class="wb-stage-item is-done"><span class="dot dot--ok"></span><span>04 跑完四层确定性 QA 门禁（0 阻断）</span></li>
+                        <li class="wb-stage-item is-done"><span class="dot dot--ok"></span><span>05 原子重命名落盘并绑定会话 conv_9a4f</span></li>
+                      </ol>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Station 3: Lab Dual-Theme Dot-Matrix Console -->
+                <div class="wb-station-view wb-station-view--lab" data-station-view="lab" hidden>
+                  <div class="wb-lab-grid">
+                    <div class="wb-lab-list">
+                      <div class="wb-pane-head">
+                        <span class="wb-pane-title">Lab 矩阵条目</span>
+                        <span class="pill-tag pill-tag--warn">1 项字节漂移</span>
+                      </div>
+                      <div class="wb-lab-item is-active">
+                        <div>
+                          <div class="wb-doc-title">Atlas Grid Engine</div>
+                          <div class="wb-doc-meta">浅/深双色点阵 · 展示中</div>
+                        </div>
+                        <span class="pill-tag pill-tag--ok">展示</span>
+                      </div>
+                      <div class="wb-lab-item">
+                        <div>
+                          <div class="wb-doc-title">MonoKeymap Studio</div>
+                          <div class="wb-doc-meta">图标经 Buffer.compare 检出变化</div>
+                        </div>
+                        <span class="pill-tag pill-tag--warn">漂移</span>
+                      </div>
+                      <div class="wb-lab-item">
+                        <div>
+                          <div class="wb-doc-title">Kinetic Proof Grid</div>
+                          <div class="wb-doc-meta">仅本地预览 · 至少保留 1 条可见</div>
+                        </div>
+                        <span class="pill-tag pill-tag--neutral">隐藏</span>
+                      </div>
+                    </div>
+
+                    <div class="wb-lab-detail">
+                      <div class="wb-pane-head">
+                        <span class="wb-pane-title">双主题点阵色板预览</span>
+                        <span class="wb-pane-meta mono">lab-slides.json</span>
+                      </div>
+                      <div class="wb-lab-swatches">
+                        <div class="wb-swatch-card wb-swatch-card--light">
+                          <div class="wb-swatch-label">浅色画布点阵</div>
+                          <div class="wb-dots-grid" aria-hidden="true">
+                            <span></span><span></span><span></span><span></span><span></span><span></span>
+                            <span></span><span class="is-hi"></span><span class="is-hi"></span><span></span><span></span><span></span>
+                            <span></span><span></span><span class="is-hi"></span><span class="is-hi"></span><span></span><span></span>
+                          </div>
+                          <div class="wb-swatch-hex mono">#2563EB · #F2F1ED</div>
+                        </div>
+                        <div class="wb-swatch-card wb-swatch-card--dark">
+                          <div class="wb-swatch-label">深色画布点阵</div>
+                          <div class="wb-dots-grid" aria-hidden="true">
+                            <span></span><span></span><span></span><span></span><span></span><span></span>
+                            <span></span><span class="is-hi"></span><span class="is-hi"></span><span></span><span></span><span></span>
+                            <span></span><span></span><span class="is-hi"></span><span class="is-hi"></span><span></span><span></span>
+                          </div>
+                          <div class="wb-swatch-hex mono">#60A5FA · #18181C</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Station 4: Live Multi-Dimensional Verifier -->
+                <div class="wb-station-view wb-station-view--live" data-station-view="live" hidden>
+                  <div class="wb-live-wrap">
+                    <div class="wb-live-kpis">
+                      <div class="wb-kpi">
+                        <div class="wb-kpi-k">线上公开条目</div>
+                        <div class="wb-kpi-v tabular">4 篇</div>
+                      </div>
+                      <div class="wb-kpi">
+                        <div class="wb-kpi-k">精选置顶</div>
+                        <div class="wb-kpi-v tabular">2 篇</div>
+                      </div>
+                      <div class="wb-kpi">
+                        <div class="wb-kpi-k">远端站根探测</div>
+                        <div class="wb-kpi-v wb-kpi-v--ok mono">200 OK</div>
+                      </div>
+                      <div class="wb-kpi">
+                        <div class="wb-kpi-k">llms*.txt 断言</div>
+                        <div class="wb-kpi-v">PII 0 命中</div>
+                      </div>
+                    </div>
+
+                    <div class="wb-live-banner">
+                      <span>五维漂移探测：检出 <strong>排序变更 (1)</strong> 与 <strong>Lab 色板字节差异 (1)</strong>，其余路由实测 200。</span>
+                      <span class="mono">并发 4 · 缓存 30s</span>
+                    </div>
+
+                    <div class="wb-live-rows">
+                      <div class="wb-live-row">
+                        <span class="mono">works/atlas-grid-engine</span>
+                        <span class="pill-tag pill-tag--ok">live_verified · 200</span>
+                        <span class="wb-live-note">dist 与远端一致</span>
+                      </div>
+                      <div class="wb-live-row">
+                        <span class="mono">opensource/mono-keymap</span>
+                        <span class="pill-tag pill-tag--warn">orderChanged</span>
+                        <span class="wb-live-note">待随下一批次对齐</span>
+                      </div>
+                      <div class="wb-live-row">
+                        <span class="mono">articles/local-control-plane</span>
+                        <span class="pill-tag pill-tag--ok">live_verified · 200</span>
+                        <span class="wb-live-note">含 llms.txt 公开索引</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1C. Physics Funnel Section (12 Messy Legacy Files -> Converge into Skill Translator) -->
+      <section class="funnel" data-funnel aria-labelledby="funnel-heading">
+        <div class="funnel-tags" data-tags aria-hidden="true">
+          <div class="tag-pill tag-pill--risk" data-tag>
+            <svg class="tag-icon tag-icon--danger" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            <span>未脱敏提案.pdf</span>
+            <em class="tag-flag tag-flag--danger">NDA</em>
+          </div>
+          <div class="tag-pill" data-tag>
+            <svg class="tag-icon tag-icon--cobalt" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"/><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/></svg>
+            <span>终稿_v7.fig</span>
+          </div>
+          <div class="tag-pill" data-tag>
+            <svg class="tag-icon tag-icon--warn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8M8 17h5"/></svg>
+            <span>旧版简历.docx</span>
+            <em class="tag-flag tag-flag--warn">旧模板</em>
+          </div>
+          <div class="tag-pill" data-tag>
+            <svg class="tag-icon tag-icon--cobalt" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>
+            <span>客户汇报.key</span>
+          </div>
+          <div class="tag-pill tag-pill--risk" data-tag>
+            <svg class="tag-icon tag-icon--danger" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            <span>保密截图.png</span>
+            <em class="tag-flag tag-flag--danger">敏感</em>
+          </div>
+          <div class="tag-pill" data-tag>
+            <svg class="tag-icon tag-icon--warn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 9 18 21 6 21 2 9 12 2"/></svg>
+            <span>设计稿.sketch</span>
+          </div>
+          <div class="tag-pill" data-tag>
+            <svg class="tag-icon tag-icon--warn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            <span>多模板草稿</span>
+          </div>
+          <div class="tag-pill" data-tag>
+            <svg class="tag-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+            <span>老项目归档.zip</span>
+          </div>
+          <div class="tag-pill" data-tag>
+            <svg class="tag-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>
+            <span>本地代码仓</span>
+          </div>
+          <div class="tag-pill" data-tag>
+            <svg class="tag-icon tag-icon--ok" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <span>备忘录随笔</span>
+          </div>
+          <div class="tag-pill" data-tag>
+            <svg class="tag-icon tag-icon--cobalt" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+            <span>复盘长图.jpg</span>
+          </div>
+          <div class="tag-pill" data-tag>
+            <svg class="tag-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+            <span>历史备份_终版2</span>
+          </div>
+        </div>
+
+        <div class="funnel-stick">
+          <div class="funnel-badge" data-squircle="10">
+            <svg class="ask-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5.75 6a2.35 2.35 0 0 1 4.5.75c0 1.55-2.25 1.85-2.25 3.1"/>
+              <circle cx="8" cy="12.75" r="0.8" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>硬盘里的真实困境</span>
+          </div>
+
+          <h2 class="funnel-title" id="funnel-heading">散落硬盘的旧文件<br>根本没法直接上线</h2>
+          <p class="funnel-desc">
+            简历与提案被不同模板撕得支离破碎，设计源是非通用格式，还夹杂不能公开的敏感信息——手工整理太慢，直接丢给 AI 又极易泄密翻车。
+          </p>
+        </div>
+      </section>
+    </header>
+  </div>
+
+  <main>
+    <!-- ===== 3. #skill Convergence Point: Core Skill Translation Logic ===== -->
+    <section class="skill-section" id="skill" aria-labelledby="skill-heading">
+      <div class="gate-guide-line" aria-hidden="true"></div>
+
+      <div class="gate-header">
+        <a
+          class="skill-origin-pill"
+          data-skill-repo-link
+          data-squircle="10"
+          href="https://github.com/heyMeons/meon-portfolio-case"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="dot dot--cobalt" aria-hidden="true"></span>
+          <span>核心转译引擎</span>
+          <code class="mono">meon-portfolio-case</code>
+          <span>↗</span>
+        </a>
+
+        <h2 class="section-h2" id="skill-heading"><span class="nowrap">漏斗之下，</span><span class="nowrap">先由转译 Skill</span> <span class="nowrap">洗出通用结构</span></h2>
+        <p class="section-sub">
+          所有掉进来的混乱文件，先经独立开源 Skill 自动分流：剥离多套旧模板、拦截 NDA 敏感词，编译成换肤也不重写的语义 MDX。
+        </p>
+
+        <div class="gate-switcher" role="tablist" aria-label="Skill 三类素材转译原理切换">
+          <button
+            type="button"
+            class="gate-mode-btn is-active"
+            data-skill-mode="deck"
+            role="tab"
+            aria-selected="true"
+          >提案与简历文档</button>
+          <button
+            type="button"
+            class="gate-mode-btn"
+            data-skill-mode="design"
+            role="tab"
+            aria-selected="false"
+          >纯设计源文件</button>
+          <button
+            type="button"
+            class="gate-mode-btn"
+            data-skill-mode="code"
+            role="tab"
+            aria-selected="false"
+          >自研代码与工具</button>
+        </div>
+      </div>
+
+      <div class="gate-card-wrap">
+        <div class="squircle-outline squircle-outline--gate" data-squircle="25">
+          <div class="skill-stage-card" data-squircle="24">
+            <!-- Route 1: Decks, PDFs & Resumes -->
+            <div class="skill-panel" data-skill-panel="deck" role="tabpanel">
+              <div class="skill-flow-grid">
+                <div class="skill-col skill-col--in">
+                  <div class="skill-col-k">1 · 混乱原始输入</div>
+                  <div class="skill-file-chips">
+                    <span class="skill-file-chip skill-file-chip--risk">未脱敏提案.pdf <em>NDA</em></span>
+                    <span class="skill-file-chip">旧版简历.docx</span>
+                    <span class="skill-file-chip">客户汇报.key</span>
+                    <span class="skill-file-chip skill-file-chip--risk">保密截图.png <em>敏感</em></span>
+                  </div>
+                  <p class="skill-col-note">文档被多套旧模板割裂，夹杂真实客户名称、内部路径与翻页噪音，<span class="nowrap">无法直接公开。</span></p>
+                </div>
+
+                <div class="skill-col skill-col--engine">
+                  <div class="skill-col-k">2 · Skill 转译与脱敏逻辑</div>
+                  <ol class="skill-steps">
+                    <li><strong>只读解包去模板</strong>：剥离 PPT 翻页外壳与零散排版样式，只提炼核心策略与高清实证。</li>
+                    <li><strong>敏感信息硬过滤</strong>：定位客户全称、NDA 段落与本机路径，改写为合规脱敏表述。</li>
+                    <li><strong>零“搬运味”编译</strong>：以第一人称原生专著口吻重组，严禁露出“原稿第几页”等痕迹词。</li>
+                  </ol>
+                </div>
+
+                <div class="skill-col skill-col--out">
+                  <div class="skill-col-k">3 · 风格解耦产出</div>
+                  <div class="skill-out-list">
+                    <div class="skill-out-row">
+                      <span class="mono">index.mdx</span>
+                      <span class="pill-tag pill-tag--ok">风格解耦</span>
+                    </div>
+                    <div class="skill-out-row">
+                      <span class="mono">preflight-qa.py</span>
+                      <span class="pill-tag pill-tag--ok">0 敏感词</span>
+                    </div>
+                    <div class="skill-out-row">
+                      <span class="mono">assets/*</span>
+                      <span class="pill-tag pill-tag--accent">换肤不重写</span>
+                    </div>
+                  </div>
+                  <p class="skill-col-note">无论个人站日后切换明暗或重构视觉主题，内容本身永久通用。</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Route 2: Design-Only Files -->
+            <div class="skill-panel" data-skill-panel="design" role="tabpanel" hidden>
+              <div class="skill-flow-grid">
+                <div class="skill-col skill-col--in">
+                  <div class="skill-col-k">1 · 非通用设计源文件</div>
+                  <div class="skill-file-chips">
+                    <span class="skill-file-chip">终稿_v7.fig</span>
+                    <span class="skill-file-chip">设计稿.sketch</span>
+                    <span class="skill-file-chip">复盘长图.jpg</span>
+                    <span class="skill-file-chip">多模板草稿</span>
+                  </div>
+                  <p class="skill-col-note">只有画板和零散导出图、缺少完整文案与复盘文档，浏览器无法直接<span class="nowrap">承载和检索。</span></p>
+                </div>
+
+                <div class="skill-col skill-col--engine">
+                  <div class="skill-col-k">2 · 逆向编译逻辑</div>
+                  <ol class="skill-steps">
+                    <li><strong>结构与组件反推</strong>：直接从页面层级、组件差异与配色标尺反推出设计决策与取舍。</li>
+                    <li><strong>按题材路由深度</strong>：自动匹配产品体验、设计体系、品牌视觉等五大专题写作指南。</li>
+                    <li><strong>严禁臆造数据</strong>：仅基于设计稿真实呈现论述，绝不凭空编造未核实的业务指标。</li>
+                  </ol>
+                </div>
+
+                <div class="skill-col skill-col--out">
+                  <div class="skill-col-k">3 · 风格解耦产出</div>
+                  <div class="skill-out-list">
+                    <div class="skill-out-row">
+                      <span class="mono">index.mdx</span>
+                      <span class="pill-tag pill-tag--ok">语义专著</span>
+                    </div>
+                    <div class="skill-out-row">
+                      <span class="mono">relations[]</span>
+                      <span class="pill-tag pill-tag--accent">双向互链</span>
+                    </div>
+                    <div class="skill-out-row">
+                      <span class="mono">preflight-qa.py</span>
+                      <span class="pill-tag pill-tag--ok">0 破图断链</span>
+                    </div>
+                  </div>
+                  <p class="skill-col-note">把沉睡在设计软件里的静态画板，编译成可检索、可关联的知识专著。</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Route 3: Code & Open-Source Repos -->
+            <div class="skill-panel" data-skill-panel="code" role="tabpanel" hidden>
+              <div class="skill-flow-grid">
+                <div class="skill-col skill-col--in">
+                  <div class="skill-col-k">1 · 自研代码与工具仓库</div>
+                  <div class="skill-file-chips">
+                    <span class="skill-file-chip">本地代码仓</span>
+                    <span class="skill-file-chip">老项目归档.zip</span>
+                    <span class="skill-file-chip">备忘录随笔</span>
+                    <span class="skill-file-chip">历史备份_终版2</span>
+                  </div>
+                  <p class="skill-col-note">纯截图堆砌无法传达交互体验，且源码与本地配置极易夹带未脱敏的密钥与路径。</p>
+                </div>
+
+                <div class="skill-col skill-col--engine">
+                  <div class="skill-col-k">2 · 核验与微缩沙盒编译</div>
+                  <ol class="skill-steps">
+                    <li><strong>真实规格核验</strong>：直接校验版本、开源许可证与核心模块逻辑，剔除过时草稿描述。</li>
+                    <li><strong>全量脱敏与密钥扫描</strong>：自动拦截硬编码 Key、私人配置与绝对路径，确保公开安全。</li>
+                    <li><strong>零依赖交互沙盒</strong>：抽取核心逻辑生成可上手操作的轻量交互装置，替代干瘪截图。</li>
+                  </ol>
+                </div>
+
+                <div class="skill-col skill-col--out">
+                  <div class="skill-col-k">3 · 风格解耦产出</div>
+                  <div class="skill-out-list">
+                    <div class="skill-out-row">
+                      <span class="mono">index.html</span>
+                      <span class="pill-tag pill-tag--accent">可上手沙盒</span>
+                    </div>
+                    <div class="skill-out-row">
+                      <span class="mono">index.mdx</span>
+                      <span class="pill-tag pill-tag--ok">开源实证</span>
+                    </div>
+                    <div class="skill-out-row">
+                      <span class="mono">secret-scan</span>
+                      <span class="pill-tag pill-tag--ok">0 密钥泄漏</span>
+                    </div>
+                  </div>
+                  <p class="skill-col-note">既能作为 Meon Studio 的编译内核，也可脱离面板在任意 Agent CLI 独立使用。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="skill-stage-foot">
+              <div class="skill-stage-foot-text">
+                <strong>转译 Skill 已独立开源：</strong>自带 <code class="inline-mono">preflight-qa.py</code> 自动化预检，可单独安装进 <code class="inline-mono">~/.gemini/config/skills/</code>
+              </div>
+              <div class="skill-stage-foot-actions">
+                <button
+                  type="button"
+                  class="btn-sunken"
+                  data-copy="git clone https://github.com/heyMeons/meon-portfolio-case.git ~/.gemini/config/skills/meon-portfolio-case"
+                >复制安装命令</button>
+                <a
+                  class="btn-soft-accent"
+                  data-skill-repo-link
+                  href="https://github.com/heyMeons/meon-portfolio-case"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >前往 Skill 仓库 ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. #workflow Giant Paper-White Squircle Island: How Meon Studio Runs & Manages the Skill ===== -->
+    <div class="page-gutter">
+      <section class="workflow-island" id="workflow" data-squircle="32" aria-labelledby="workflow-heading">
+        <div class="workflow-inner">
+          <div class="workflow-copy">
+            <div class="workflow-badge" data-squircle="10">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>
+              </svg>
+              <span>工作台如何调度与管理</span>
+            </div>
+
+            <h2 class="workflow-title" id="workflow-heading">喂给 Skill 编译，<br>交由面板管到底。</h2>
+
+            <p class="workflow-p">
+              有了转译引擎还不够——Meon Studio 负责把原盘素材只读拷进 <span class="nowrap">250 MB</span> 沙盒、按栏目自动调度
+              <a class="workflow-inline-link" data-skill-repo-link href="https://github.com/heyMeons/meon-portfolio-case" target="_blank" rel="noopener noreferrer"><code class="inline-mono">meon-portfolio-case</code></a>
+              编译，并统一管理全站分类树、双向互链与 Lab 矩阵。
+            </p>
+            <p class="workflow-p">
+              在审阅台同屏切换桌面与 <span class="nowrap">390px</span> 校样、定向续接上下文微调；作为 Antigravity MCP 插件约 1 秒按需拉起，闲时自动休眠归零占用。
+            </p>
+
+            <div class="workflow-proof" data-squircle="14">
+              <div class="workflow-proof-head">
+                <span class="dot dot--ok" aria-hidden="true"></span>
+                <span>已在真实站点实操落地</span>
+                <a class="workflow-proof-link mono" href="https://meon.uno" target="_blank" rel="noopener noreferrer">meon.uno ↗</a>
+              </div>
+              <p class="workflow-proof-desc">
+                作者个人站 <span class="mono">meon.uno</span> 的全部作品专著、Lab 产品矩阵与 <span class="mono">llms.txt</span>，均由 Meon Studio 日常编排、质检并受控发版。
+              </p>
+            </div>
+          </div>
+
+          <div class="workflow-cards">
+            <!-- Card 1: Infinite Scrolling Read-Only Feed -->
+            <article class="wf-card" data-squircle="24">
+              <div class="wf-stage wf-stage--feed" data-squircle="14" aria-hidden="true">
+                <div class="feed-track">
+                  <div class="feed-item">
+                    <span class="feed-thumb feed-thumb--stone"></span>
+                    <span class="feed-lines">
+                      <span class="feed-line feed-line--long"></span>
+                      <span class="feed-line feed-line--short"></span>
+                    </span>
+                  </div>
+                  <div class="feed-item">
+                    <span class="feed-thumb feed-thumb--cobalt"></span>
+                    <span class="feed-lines">
+                      <span class="feed-line feed-line--mid"></span>
+                      <span class="feed-line feed-line--long"></span>
+                    </span>
+                  </div>
+                  <div class="feed-item">
+                    <span class="feed-thumb feed-thumb--ok"></span>
+                    <span class="feed-lines">
+                      <span class="feed-line feed-line--long"></span>
+                      <span class="feed-line feed-line--short"></span>
+                    </span>
+                  </div>
+                  <div class="feed-item">
+                    <span class="feed-thumb feed-thumb--stone"></span>
+                    <span class="feed-lines">
+                      <span class="feed-line feed-line--long"></span>
+                      <span class="feed-line feed-line--short"></span>
+                    </span>
+                  </div>
+                  <div class="feed-item">
+                    <span class="feed-thumb feed-thumb--cobalt"></span>
+                    <span class="feed-lines">
+                      <span class="feed-line feed-line--mid"></span>
+                      <span class="feed-line feed-line--long"></span>
+                    </span>
+                  </div>
+                  <div class="feed-item">
+                    <span class="feed-thumb feed-thumb--ok"></span>
+                    <span class="feed-lines">
+                      <span class="feed-line feed-line--long"></span>
+                      <span class="feed-line feed-line--short"></span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="wf-card-body">
+                <div class="wf-card-head">
+                  <span class="wf-num" data-squircle="8">1</span>
+                  <h3 class="wf-card-title">只读投喂给 Skill 编排</h3>
+                </div>
+                <p class="wf-card-desc">源盘 100% 只读，单向拷贝进沙盒并自动匹配对应 Skill 流式编译。</p>
+              </div>
+            </article>
+
+            <!-- Card 2: Pulse Ripple Logo + 4 QA Green Dots -->
+            <article class="wf-card" data-squircle="24">
+              <div class="wf-stage wf-stage--tap" data-squircle="14" aria-hidden="true">
+                <div class="tap-center">
+                  <span class="tap-ripple"></span>
+                  <span class="tap-ripple tap-ripple--delay"></span>
+                  <span class="tap-logo">
+                    <img src="./assets/logo.svg" alt="" width="36" height="36">
+                  </span>
+                </div>
+                <div class="qa-dots">
+                  <span class="qa-dot qa-dot--1"></span>
+                  <span class="qa-dot qa-dot--2"></span>
+                  <span class="qa-dot qa-dot--3"></span>
+                  <span class="qa-dot qa-dot--4"></span>
+                </div>
+              </div>
+
+              <div class="wf-card-body">
+                <div class="wf-card-head">
+                  <span class="wf-num" data-squircle="8">2</span>
+                  <h3 class="wf-card-title">同屏校样与四层质检</h3>
+                </div>
+                <p class="wf-card-desc">Zod 契约、资产实存、密钥扫描与 preflight-qa 先检后落盘。</p>
+              </div>
+            </article>
+
+            <!-- Card 3: MCP Micro Status Card -->
+            <article class="wf-card" data-squircle="24">
+              <div class="wf-stage wf-stage--mcp" data-squircle="14" aria-hidden="true">
+                <div class="mcp-card-inner">
+                  <div class="mcp-kicker mono">ANTIGRAVITY MCP</div>
+                  <div class="mcp-quote">
+                    <span class="mcp-line">闲时 0 占用休眠</span>
+                    <span class="mcp-line">线上巡检 200<span class="mcp-caret"></span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="wf-card-body">
+                <div class="wf-card-head">
+                  <span class="wf-num" data-squircle="8">3</span>
+                  <h3 class="wf-card-title">按需唤醒与四维巡检</h3>
+                </div>
+                <p class="wf-card-desc">MCP 1 秒拉起、闲时归零占用，上线后四维探测自动标出漂移。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== 5. #gate Centered Dual-Mode Governance Stage (Release Gate + Skill Evolution) ===== -->
+    <section class="gate-section gate-section--post-workflow" id="gate" aria-labelledby="gate-heading">
+      <div class="gate-header">
+        <h2 class="section-h2" id="gate-heading"><span class="nowrap">管好最后两道闸</span><br class="br-desktop"><span class="nowrap">安全发版与 Skill 进化</span></h2>
+        <p class="section-sub">
+          稿件经隔离分支跑完配额预检、滑过 <span class="nowrap">88%</span> 才写入主线；Skill 规则迭代先冷备快照，看清 Diff 随时一键回滚。
+        </p>
+
+        <div class="gate-switcher" role="tablist" aria-label="安全闸门交互演示切换">
+          <button
+            type="button"
+            class="gate-mode-btn is-active"
+            data-gate-mode="release"
+            role="tab"
+            aria-selected="true"
+          >两段式发布闸门</button>
+          <button
+            type="button"
+            class="gate-mode-btn"
+            data-gate-mode="evolution"
+            role="tab"
+            aria-selected="false"
+          >Skill 受控进化</button>
+        </div>
+      </div>
+
+      <div class="gate-card-wrap">
+        <div class="squircle-outline squircle-outline--gate" data-squircle="25">
+          <div class="gate-card" data-squircle="24">
+
+            <!-- Panel A: Two-Stage Release Gate + Draggable 88% Slider -->
+            <div class="gate-panel" data-gate-panel="release" role="tabpanel">
+              <div class="gate-panel-top">
+                <div class="gate-repo-status">
+                  <span class="dot dot--ok" aria-hidden="true"></span>
+                  <span>目标仓 main · 工作区干净 · Git 互斥锁就绪</span>
+                </div>
+                <span class="pill-tag pill-tag--ok" data-batch-badge>预检分支就绪</span>
+              </div>
+
+              <div class="release-grid">
+                <!-- Stage 1 -->
+                <div class="release-col">
+                  <div class="release-col-head">
+                    <span class="release-stage-title">Stage 1 · 勾选条目打包预检</span>
+                    <span class="release-stage-note">默认防误全选</span>
+                  </div>
+
+                  <div class="release-items">
+                    <label class="release-item">
+                      <input type="checkbox" class="release-check" data-release-item="works/atlas-grid-engine" checked>
+                      <span class="release-item-body">
+                        <span class="release-item-top">
+                          <span class="release-item-name">网格排版引擎与多端标注工具</span>
+                          <span class="pill-tag pill-tag--ok">QA 通过</span>
+                        </span>
+                        <span class="release-item-meta">
+                          <span class="mono">works/atlas-grid-engine</span>
+                          <span>14 资产 · 含预览页</span>
+                        </span>
+                      </span>
+                    </label>
+
+                    <label class="release-item">
+                      <input type="checkbox" class="release-check" data-release-item="opensource/mono-keymap" checked>
+                      <span class="release-item-body">
+                        <span class="release-item-top">
+                          <span class="release-item-name">MonoKeymap 固件调试器</span>
+                          <span class="pill-tag pill-tag--warn">漂移对齐</span>
+                        </span>
+                        <span class="release-item-meta">
+                          <span class="mono">opensource/mono-keymap</span>
+                          <span>9 资产 · 含 llms.txt 增量</span>
+                        </span>
+                      </span>
+                    </label>
+
+                    <div class="release-item is-disabled" aria-disabled="true">
+                      <input type="checkbox" class="release-check" data-release-item="vibe/kinetic-proof-grid" disabled>
+                      <span class="release-item-body">
+                        <span class="release-item-top">
+                          <span class="release-item-name">光学校样网格：动态排版实验</span>
+                          <span class="pill-tag pill-tag--danger">缺预览页 · 禁选</span>
+                        </span>
+                        <span class="release-item-meta">
+                          <span class="mono">vibe/kinetic-proof-grid</span>
+                          <span>未生成 index.html 无法入包</span>
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="release-dock">
+                    <span class="release-summary tabular" data-batch-summary>已选 2 篇 · 148 / 2,000 文件 · 18.6 MB</span>
+                    <button type="button" class="btn-soft-accent" data-pack-btn>打包预检分支</button>
+                  </div>
+                </div>
+
+                <!-- Stage 2 -->
+                <div class="release-col">
+                  <div class="release-col-head">
+                    <span class="release-stage-title">Stage 2 · 隔离产物与 88% 滑动确认</span>
+                    <span class="mono release-stage-note" data-slide-progress>0% / 88%</span>
+                  </div>
+
+                  <pre class="release-diff" data-batch-diff>branch content/sync-20261229-7c4e (main untouched)
++ site/src/data/studio-manifest.json (+2 累计对齐)
++ site/public/llms*.txt (+2 公开索引 · PII 0)
+~ site/src/data/lab-slides.json (同步 Lab 漂移)</pre>
+
+                  <div class="slider-zone">
+                    <div class="slider-hint-row">
+                      <span>向右拖过 <strong class="mono">88%</strong> 触发 --no-ff 合入（支持键盘 <span class="mono">End / Enter</span>）</span>
+                    </div>
+
+                    <div class="slide-track" data-slide-track>
+                      <div class="slide-fill" data-slide-fill aria-hidden="true"></div>
+                      <div class="slide-label" data-slide-label>向右滑动确认合入 main 并上线</div>
+                      <div class="slide-done" data-slide-done hidden>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M20 6 9 17l-5-5"/>
+                        </svg>
+                        <span>已通过 --no-ff 合入 main · 巡检绿灯 200</span>
+                      </div>
+                      <div
+                        class="slide-thumb"
+                        data-slide-thumb
+                        role="slider"
+                        tabindex="0"
+                        aria-label="向右滑动超过 88% 确认合入 main 并上线"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="0"
+                      >
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m6 17 5-5-5-5"/>
+                          <path d="m13 17 5-5-5-5"/>
+                        </svg>
+                      </div>
+                    </div>
+
+                    <div class="slider-footer">
+                      <span class="slider-footer-note">合入后自动清理临时分支，全流程受互斥锁串行保护。</span>
+                      <button type="button" class="btn-sunken" data-slide-reset hidden>重置演练</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel B: Skill Controlled Evolution Sandbox -->
+            <div class="gate-panel" data-gate-panel="evolution" role="tabpanel" hidden>
+              <div class="gate-panel-top">
+                <div class="evo-head-left">
+                  <span class="mono evo-skill-name">meon-portfolio-case</span>
+                  <span class="pill-tag pill-tag--neutral mono tabular" data-evo-lines>312 / 420 行 · 体量健康</span>
+                </div>
+                <div class="evo-head-right">
+                  <span class="evo-status-text" data-evo-status>待审阅 2 条聚类提案</span>
+                  <button type="button" class="btn-sunken" data-evo-dismiss>清理忽略项 (1)</button>
+                </div>
+              </div>
+
+              <div class="evo-grid">
+                <!-- Must Adopt Card -->
+                <div class="evo-card evo-card--must">
+                  <div class="evo-card-top">
+                    <div>
+                      <div class="evo-meta-row">
+                        <span class="pill-tag pill-tag--accent">建议采纳 · must</span>
+                        <span class="mono evo-target">references/layout-guard.md</span>
+                      </div>
+                      <h3 class="evo-card-title">注入窄屏断行与 7 级 --cms-fs-* 字阶防线</h3>
+                    </div>
+
+                    <div class="evo-actions">
+                      <button type="button" class="btn-soft-accent" data-evo-promote>采纳并合并</button>
+                      <button type="button" class="btn-danger-soft" data-evo-rollback hidden>回滚快照</button>
+                    </div>
+                  </div>
+
+                  <div class="evo-compare">
+                    <div class="evo-compare-col">
+                      <div class="evo-compare-k">不改会怎样</div>
+                      <p>390px 视口偶发二次窄盒限宽与行末孤字，需人工审阅后反复返工。</p>
+                    </div>
+                    <div class="evo-compare-col">
+                      <div class="evo-compare-k">改完会怎样</div>
+                      <p>编排期即声明 <code class="inline-mono nowrap">line-break: strict</code> 与字阶防线，QA 一次放行。</p>
+                    </div>
+                  </div>
+
+                  <div class="evo-steps" data-evo-steps aria-label="Skill 合并五阶段进度">
+                    <span class="evo-step is-active" data-step="0">排队中</span>
+                    <span class="evo-step" data-step="1">备份快照</span>
+                    <span class="evo-step" data-step="2">合并规则</span>
+                    <span class="evo-step" data-step="3">核对变更</span>
+                    <span class="evo-step" data-step="4">已生效</span>
+                  </div>
+
+                  <div class="evo-diff-box" data-evo-diff hidden>
+                    <div class="evo-diff-head mono">
+                      <span>diff -ruN backup-20261229-a84f/layout-guard.md layout-guard.md</span>
+                      <span class="evo-diff-stat">+12 -2 行</span>
+                    </div>
+<pre class="evo-diff-code"><span class="diff-hunk">@@ -42,4 +42,14 @@ ## 响应式排版与字阶防线</span>
+<span class="diff-del">- 移动端正文容器保持默认流式排版即可。</span>
+<span class="diff-add">+ 移动端正文禁止二次窄盒限宽，默认声明 line-break: strict。</span>
+<span class="diff-add">+ 字号严格引用 7 级 --cms-fs-* 标尺，拒绝任意 &lt;12px 魔法字号。</span>
+<span class="diff-add">+ 快照锚点：data/backups/skills/meon-portfolio-case-20261229-a84f</span></pre>
+                  </div>
+                </div>
+
+                <!-- Skip Anti-Bloat Card -->
+                <div class="evo-card evo-card--skip" data-evo-skip-card>
+                  <div class="evo-meta-row">
+                    <span class="pill-tag pill-tag--neutral">建议忽略 · skip</span>
+                    <span class="mono evo-target">SKILL.md 防膨胀拦截</span>
+                  </div>
+                  <h3 class="evo-card-title">为单篇交互实验固化暖黄纸纹底色</h3>
+                  <p class="evo-skip-desc">
+                    单篇视觉偏好不应写入主 <code class="inline-mono">SKILL.md</code>，否则会造成 Prompt 膨胀并干扰其他案例秩序。建议点击上方「清理忽略项」移除噪音。
+                  </p>
+                  <div class="evo-skip-foot">防膨胀守则 · 仅沉淀跨项目通用规则，不污染主干</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. #faq Narrow-Column Spring Accordion ===== -->
+    <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+      <div class="faq-header">
+        <div class="faq-emblem" data-squircle="14" aria-hidden="true">
+          <svg class="faq-emblem-svg" width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M8.5 9.15C8.8 7.2 10.35 5.9 12.3 5.9C14.35 5.9 15.85 7.15 15.85 8.95C15.85 10.75 13.85 11.4 12.7 12.45C12.22 12.88 12.05 13.38 12.05 14.15" stroke="#fcfcfb" stroke-width="2.6" stroke-linecap="round"/>
+            <circle class="faq-emblem-dot" cx="12.05" cy="18.2" r="2.05" fill="#2563eb"/>
+          </svg>
+        </div>
+        <h2 class="section-h2" id="faq-heading">上手前，你可能想问的</h2>
+        <p class="section-sub">把长期积累的作品与技术档案交给<span class="nowrap">本地控制面板之前，</span>最常被确认的六个细节。</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item" data-faq-item data-squircle="20">
+          <button type="button" class="faq-trigger" data-faq-trigger aria-expanded="false">
+            <span class="faq-q">为什么选择本地明文 SSOT，而不是云端 CMS？</span>
+            <span class="faq-plus" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                <path d="M7 2v10M2 7h10"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-answer-wrap">
+            <div class="faq-answer-inner">
+              <p class="faq-a">每篇内容以标准 MDX 与独立资源目录明文落盘，走临时文件与原子重命名写入；审阅态、会话 ID 与发布批次独立存于单文件 SQLite（WAL）。你的内容资产永远不绑定第三方云端平台，随时可离线冷备或整仓迁移。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-faq-item data-squircle="20">
+          <button type="button" class="faq-trigger" data-faq-trigger aria-expanded="false">
+            <span class="faq-q">Agent 编排时会改动我的原始素材<span class="nowrap">目录吗？</span></span>
+            <span class="faq-plus" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                <path d="M7 2v10M2 7h10"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-answer-wrap">
+            <div class="faq-answer-inner">
+              <p class="faq-a">绝不会。源目录全程严格只读，系统仅单向拷贝至单任务沙盒 <code class="inline-mono">input/</code>（上限 <span class="nowrap">250 MB</span>，自动跳过软链与 <code class="inline-mono">.git</code>）。覆盖既有稿件前还会生成 <code class="inline-mono">prev-backup</code>，任意环节失败立即原样回滚。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-faq-item data-squircle="20">
+          <button type="button" class="faq-trigger" data-faq-trigger aria-expanded="false">
+            <span class="faq-q">如何防止 Skill 越改越膨胀，改坏了<span class="nowrap">怎么回滚？</span></span>
+            <span class="faq-plus" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                <path d="M7 2v10M2 7h10"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-answer-wrap">
+            <div class="faq-answer-inner">
+              <p class="faq-a">单次编排任务严禁私改全局 Skill，只沉淀结构化提案。经语义聚类剔除单篇噪音后，合并流程串行执行冷备快照、规则精炼与行数健康检查，并呈现完整 <code class="inline-mono">unified diff</code>，随时可一键回滚至合并前快照。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-faq-item data-squircle="20">
+          <button type="button" class="faq-trigger" data-faq-trigger aria-expanded="false">
+            <span class="faq-q">两段式发布闸门与 88% 滑动确认解决了什么风险？</span>
+            <span class="faq-plus" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                <path d="M7 2v10M2 7h10"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-answer-wrap">
+            <div class="faq-answer-inner">
+              <p class="faq-a">Stage 1 先在隔离 <code class="inline-mono">content/sync-*</code> 分支跑完文件配额（<span class="nowrap">≤ 2,000</span> 文件、单文件 <span class="nowrap">≤ 25 MB</span>、总包 <span class="nowrap">≤ 1 GB</span>）与 PII 断言并切回 <code class="inline-mono">main</code>；Stage 2 要求人工滑过 <span class="nowrap">88%</span> 行程并二次复核工作区，杜绝 AI 或误点直接推爆线上主线。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-faq-item data-squircle="20">
+          <button type="button" class="faq-trigger" data-faq-trigger aria-expanded="false">
+            <span class="faq-q">作为 Antigravity 插件接入会一直占着后台资源吗？</span>
+            <span class="faq-plus" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                <path d="M7 2v10M2 7h10"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-answer-wrap">
+            <div class="faq-answer-inner">
+              <p class="faq-a">不会。内嵌壳体锁定 CSP 仅通 <code class="inline-mono">127.0.0.1:4390</code>：打开侧栏约 1 秒自动探测拉起，关闭后经 <span class="nowrap">60 秒</span> 宽限期自动休眠归零内存；若仍有活跃编排或 SSE 流连接，休眠计时会自动挂起免疫中断。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-faq-item data-squircle="20">
+          <button type="button" class="faq-trigger" data-faq-trigger aria-expanded="false">
+            <span class="faq-q">技术栈是什么，本地启动需要几步？</span>
+            <span class="faq-plus" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                <path d="M7 2v10M2 7h10"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-answer-wrap">
+            <div class="faq-answer-inner">
+              <p class="faq-a">基于 Bun、React 19、TypeScript 5.8 与原生 <code class="inline-mono">bun:sqlite</code>，零云端数据库依赖，直接复用本机 <code class="inline-mono">agy</code> CLI。三步启动：<code class="inline-mono">git clone https://github.com/heyMeons/meon-studio.git &amp;&amp; cd meon-studio &amp;&amp; bun install</code> → <code class="inline-mono">bun run build</code> → <code class="inline-mono">bun run start</code>。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. Bottom Cobalt Triptych + Flush Paper-White Footer ===== -->
+    <div class="page-gutter page-gutter--triptych">
+      <section class="triptych" data-blocks aria-labelledby="triptych-heading">
+        <div class="triptych-side triptych-side--left" data-squircle="28" aria-hidden="true"></div>
+
+        <div class="triptych-main" data-squircle="28">
+          <h2 class="triptych-title" id="triptych-heading"><span class="nowrap">从 GitHub 下载</span> <span class="nowrap">Meon Studio</span></h2>
+          <p class="triptych-sub">
+            开放本地控制面、单线前端、<span class="nowrap">JSON Schema</span> 与 <span class="nowrap">Antigravity MCP</span> 插件桥接。
+          </p>
+
+          <div class="triptych-capsule">
+            <div class="triptych-cmd-group">
+              <code class="triptych-cmd"><span class="cmd-prompt" aria-hidden="true">$ </span>git clone https://github.com/heyMeons/meon-studio.git</code>
+              <button
+                type="button"
+                class="capsule-copy-btn"
+                data-copy="git clone https://github.com/heyMeons/meon-studio.git"
+                aria-label="复制 Meon Studio 克隆命令"
+              >复制</button>
+            </div>
+            <a
+              class="triptych-cta-btn"
+              data-download-link
+              data-squircle="10"
+              href="https://github.com/heyMeons/meon-studio/releases"
+              target="_blank"
+              rel="noopener noreferrer"
+            >前往 GitHub 下载 ↗</a>
+          </div>
+
+          <div class="triptych-skill-bar">
+            <div class="triptych-skill-info">
+              <span class="triptych-skill-label">独立转译 Skill</span>
+              <code class="triptych-skill-name">meon-portfolio-case</code>
+            </div>
+            <div class="triptych-skill-actions">
+              <button
+                type="button"
+                class="triptych-skill-copy"
+                data-copy="git clone https://github.com/heyMeons/meon-portfolio-case.git ~/.gemini/config/skills/meon-portfolio-case"
+                aria-label="复制独立转译 Skill 的 git clone 命令"
+              >复制 git clone</button>
+              <a
+                class="triptych-skill-link"
+                data-skill-repo-link
+                href="https://github.com/heyMeons/meon-portfolio-case"
+                target="_blank"
+                rel="noopener noreferrer"
+              >前往 Skill 仓库 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="triptych-side triptych-side--right" data-squircle="28" aria-hidden="true"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="page-gutter page-gutter--footer">
+    <footer class="site-footer-card">
+      <div class="footer-left">
+        <img src="./assets/logo.svg" alt="Meon Studio Logo" width="22" height="22">
+        <span>© 2026 Meon Studio · Local-First Agent-CMS Control Plane</span>
+      </div>
+
+      <div class="footer-right">
+        <div class="footer-links-group">
+          <a
+            class="footer-link"
+            data-repo-link
+            href="https://github.com/heyMeons/meon-studio"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Meon Studio ↗</a>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <a
+            class="footer-link"
+            data-skill-repo-link
+            href="https://github.com/heyMeons/meon-portfolio-case"
+            target="_blank"
+            rel="noopener noreferrer"
+          >转译 Skill ↗</a>
+        </div>
+        <span class="footer-sep footer-sep--mid" aria-hidden="true">·</span>
+        <span class="footer-made">Made by Meon · <a class="footer-link" href="https://meon.uno" target="_blank" rel="noopener noreferrer">meon.uno ↗</a></span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

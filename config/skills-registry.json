@@ -1,0 +1,25 @@
+{
+  "skills": [
+    {
+      "id": "meon-portfolio-case",
+      "name": "作品集案例策展与编排",
+      "path": "meon-portfolio-case",
+      "collections": ["works"],
+      "supportsEvolution": true,
+      "evolutionProtocol": "meon-portfolio-case/references/evolution-protocol.md",
+      "qaScript": "meon-portfolio-case/scripts/preflight-qa.py",
+      "description": "三输入源路由（纯设计稿/.fig/.sketch/.mg 逆向编译 vs 提案文档提炼 vs 自研代码产品）、5 大分支手册、12 条质量铁律与自进化闭环。"
+    },
+    {
+      "id": "meon-ui-ux",
+      "name": "UI/UX 交互与界面精修",
+      "path": "meon-ui-ux",
+      "collections": ["vibe"],
+      "supportsEvolution": true,
+      "description": "面向动态交互实验与 Vibe Coding 代码作品的视觉几何、动效物理与去 AI 味规范。"
+    }
+  ],
+  "models": [
+    { "id": "default", "label": "默认可用模型（本机 agy CLI）", "recommended": true }
+  ]
+}

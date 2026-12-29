@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Meon Studio Agy Structured Job Result",
+  "type": "object",
+  "required": ["slug", "collection", "summary", "filesChanged", "evolutionProposals"],
+  "properties": {
+    "slug": { "type": "string" },
+    "collection": {
+      "type": "string",
+      "enum": ["works", "vibe", "opensource", "articles"]
+    },
+    "title": { "type": "string" },
+    "summary": { "type": "string" },
+    "filesChanged": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "qaNotes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "evolutionProposals": {
+      "type": "array",
+      "description": "Blind spots discovered during this task per evolution-protocol.md. Leave empty if none.",
+      "items": {
+        "type": "object",
+        "required": ["title", "blindSpot", "targetLayer", "targetFile", "proposedChange", "antiBloatNote"],
+        "properties": {
+          "title": { "type": "string" },
+          "blindSpot": { "type": "string" },
+          "evidenceFromWork": { "type": "string" },
+          "targetLayer": {
+            "type": "string",
+            "enum": ["SKILL.md", "branch-reference", "input-reference", "new-branch", "scripts"]
+          },
+          "targetFile": { "type": "string" },
+          "proposedChange": { "type": "string" },
+          "antiBloatNote": { "type": "string" }
+        }
+      }
+    }
+  }
+}
