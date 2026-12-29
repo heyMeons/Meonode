@@ -1,11 +1,12 @@
 {
-  "name": "meon-studio",
+  "name": "meonode",
   "version": "0.1.0",
+  "description": "Meonode — Local-First Agent-CMS Control Plane",
   "license": "MIT",
-  "homepage": "https://github.com/heyMeons/meon-studio",
+  "homepage": "https://github.com/heyMeons/Meonode",
   "repository": {
     "type": "git",
-    "url": "https://github.com/heyMeons/meon-studio.git"
+    "url": "https://github.com/heyMeons/Meonode.git"
   },
   "type": "module",
   "scripts": {

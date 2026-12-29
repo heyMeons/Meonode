@@ -25,7 +25,7 @@ const html = `<!doctype html>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Meon Studio</title>
+  <title>Meonode</title>
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -215,7 +215,7 @@ const html = `<!doctype html>
     <div class="host-bar">
       <div class="host-left">
         <span id="status-dot" class="dot dot-starting"></span>
-        <span class="host-title">Meon Studio</span>
+        <span class="host-title">Meonode</span>
         <span id="status-meta" class="host-meta">按需启动中…</span>
       </div>
       <div id="host-actions" class="host-actions"></div>

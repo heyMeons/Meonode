@@ -119,7 +119,7 @@ if (recoveredJobs.recoveredJobs > 0 || recoveredJobs.recoveredItems > 0) {
 try {
   generateAndWriteLlms();
 } catch (err) {
-  console.warn('[meon-studio/llms] Initial generation skipped:', err);
+  console.warn('[meonode/llms] Initial generation skipped:', err);
 }
 
 const ALLOWED_HOSTS = new Set([
@@ -243,7 +243,7 @@ function syncMdxTaxonomy(
     }
   } catch (err) {
     console.warn(
-      `[meon-studio/categories] Failed to sync index.mdx taxonomy for ${collection}/${slug}:`,
+      `[meonode/categories] Failed to sync index.mdx taxonomy for ${collection}/${slug}:`,
       err
     );
   }
@@ -307,7 +307,7 @@ function renderMissingDistHtml(routeLabel: string): Response {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>本地正式站尚未构建 — Meon Studio</title>
+  <title>本地正式站尚未构建 — Meonode</title>
   <style>
     :root { color-scheme: light dark; }
     body {
@@ -527,7 +527,7 @@ function shutdownServer(reason: string) {
   if (shuttingDown) return;
   shuttingDown = true;
   if (lifecycleTimer) clearInterval(lifecycleTimer);
-  console.log(`Meon Studio shutting down (${reason})`);
+  console.log(`Meonode shutting down (${reason})`);
   try {
     void server.stop(true);
   } catch {
@@ -592,7 +592,7 @@ const server = Bun.serve({
 
         return json({
           ok: true,
-          studio: 'meon-studio',
+          studio: 'meonode',
           bind: `${HOST}:${PORT}`,
           agyAvailable: Boolean(resolveAgyBin()),
           agyVersion,
@@ -1829,7 +1829,7 @@ const server = Bun.serve({
         }
       }
 
-      return new Response('Meon Studio API running. Build frontend with `bun run build` or run `bun run dev:web`.', {
+      return new Response('Meonode API running. Build frontend with `bun run build` or run `bun run dev:web`.', {
         status: 200,
       });
     } catch (err) {
@@ -1872,7 +1872,7 @@ for (const sig of ['SIGTERM', 'SIGINT'] as const) {
 }
 
 console.log(
-  `Meon Studio running at http://${HOST}:${PORT}` +
+  `Meonode running at http://${HOST}:${PORT}` +
     (IDLE_TTL_MS > 0 ? ` (idle TTL ${Math.round(IDLE_TTL_MS / 1000)}s)` : '')
 );
 export default server;

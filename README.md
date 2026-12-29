@@ -1,11 +1,11 @@
 <div align="center">
-  <img src="./antigravity-plugin/assets/logo.svg" alt="Meon Studio" width="64" height="64" />
-  <h1>Meon Studio</h1>
-  <p><strong>Local-First Agent-CMS Control Plane</strong></p>
+  <img src="./antigravity-plugin/assets/logo.svg" alt="Meonode" width="64" height="64" />
+  <h1>Meonode</h1>
+  <p><strong>Local-First Agent-CMS Control Plane</strong> · <code>node.meon.uno</code></p>
   <p>个人异构内容资产与公网静态站之间的本地化编译、质量门禁、规则自进化与受控发布中枢。<br />仅绑定本机回环 <code>127.0.0.1:4390</code>，零云端 CMS 依赖，让原始素材、Agent 编排、审阅校样与发版闸门彻底物理隔离。</p>
   <p><code>Bun</code> · <code>SQLite WAL</code> · <code>React 19</code> · <code>TypeScript Strict</code> · <code>56 REST/SSE Endpoints</code> · <code>Loopback Only</code></p>
   <p>
-    <a href="https://github.com/heyMeons/meon-studio/releases">下载 Meon Studio ↗</a> ·
+    <a href="https://github.com/heyMeons/Meonode/releases">下载 Meonode ↗</a> ·
     <a href="https://github.com/heyMeons/meon-portfolio-case">独立转译 Skill (<code>meon-portfolio-case</code>) ↗</a> ·
     <a href="#二全局内核与架构拓扑">架构拓扑</a> ·
     <a href="#三六大单线发布流与真实工作场景">单线发布流</a> ·
@@ -17,18 +17,15 @@
 
 <br />
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/workbench-dark.png" />
-  <img src="./docs/assets/workbench-light.png" alt="Meon Studio 本地化单线内容控制室（100% 脱敏演示数据）" width="100%" />
-</picture>
+<img src="./docs/assets/workbench-meonode.png" alt="Meonode 本地化单线内容控制室（100% 脱敏演示数据）" width="100%" />
 
-> **生产实操落地**：Meon Studio 已在作者个人网站 **[`meon.uno`](https://meon.uno)** 日常实操运行并完整落地，持续管理全站作品专著、独立 `/lab/` 产品矩阵与 `llms*.txt` 的编排、质检与受控发版。
-> **双仓库解耦架构**：本仓库（[`heyMeons/meon-studio`](https://github.com/heyMeons/meon-studio)）是负责调度、沙盒、审阅、规则进化与受控发版的**本地 CMS 控制面板**；核心内容转译引擎（含 `preflight-qa.py` 自动化预检）已独立开源为 **[`heyMeons/meon-portfolio-case`](https://github.com/heyMeons/meon-portfolio-case)**，支持接入本工作台，也可单独 `git clone` 独立使用。
-> **独立交互展示站**：仓库内置零构建、离线即开即用的纯静态展示页 [`./site/index.html`](./site/index.html)，可直接体验工作台模拟舱、Skill 进化沙盒与 `88%` 物理滑块闸门。
+> **生产实操落地**：Meonode 已在作者个人网站 **[`meon.uno`](https://meon.uno)** 日常实操运行并完整落地，持续管理全站作品专著、独立 `/lab/` 产品矩阵与 `llms*.txt` 的编排、质检与受控发版。
+> **双仓库解耦架构**：本仓库（[`heyMeons/Meonode`](https://github.com/heyMeons/Meonode)）是负责调度、沙盒、审阅、规则进化与受控发版的**本地 CMS 控制面板**；核心内容转译引擎（含 `preflight-qa.py` 自动化预检）已独立开源为 **[`heyMeons/meon-portfolio-case`](https://github.com/heyMeons/meon-portfolio-case)**，支持接入本工作台，也可单独 `git clone` 独立使用。
+> **独立交互展示站**：独立产品站预设域名为 **`node.meon.uno`**（备案解析完成后上线）；当前可直接打开本地零构建展示页 [`./site/index.html`](./site/index.html) 预览完整工作台模拟舱、Skill 进化沙盒与 `88%` 物理滑块闸门。
 
 ---
 
-## 一、为什么做 Meon Studio
+## 一、为什么做 Meonode
 
 用本地 Git + MDX + 静态站（如 Astro）+ AI Coding CLI 维护作品集、技术专著、开源工具与实验项目时，内容生产长期卡在三类方案的结构性死结里：
 
@@ -38,7 +35,7 @@
 | **纯手写 Git + MDX 静态站** | 异构素材（设计稿、PDF、代码仓、笔记）全靠手工转译与切图；跨篇关联、独立配置页、`llms.txt` 靠人工维护 | 排版与暗色适配无法同屏校样；跨篇互链随重构腐烂为死链；一次误操作 `git push main` 直接把半成品推上公网 |
 | **无护栏的 AI Agent 直接改仓库** | Agent 读写权限横跨源目录、生产仓与全局 Prompt；输出缺少确定性 Schema 与构建预检 | 原始素材有被覆写风险；草稿与重资产直接污染公网仓库；每次临时修补都追加进 Prompt，导致 Skill 规范持续膨胀、前后冲突 |
 
-**Meon Studio 的核心解法**，是在「原始素材存储」与「公网静态站仓库」之间插入一根物理独立、仅监听 `127.0.0.1:4390` 的**本地控制面（Control Plane）**：
+**Meonode 的核心解法**，是在「原始素材存储」与「公网静态站仓库」之间插入一根物理独立、仅监听 `127.0.0.1:4390` 的**本地控制面（Control Plane）**：
 
 - **输入侧只读隔离**：本地归档与只读存储永远不被可写进程触碰，由工作台单向拷贝进单任务沙盒（上限 `250 MB`）后才交给 Agent 编排。
 - **执行侧确定性门禁**：Agent 交付必须先在隔离 `workspace/` 跑完四层确定性 QA（Schema 契约、本地资产、硬编码密钥、预览页预检）才能原子落盘，且严禁在生产任务中直接改写全局 Skill。
@@ -50,19 +47,19 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/architecture-dark.svg" />
-  <img src="./docs/assets/architecture-light.svg" alt="Meon Studio 全局内核与受控发布拓扑图" width="100%" />
+  <img src="./docs/assets/architecture-light.svg" alt="Meonode 全局内核与受控发布拓扑图" width="100%" />
 </picture>
 
 ### 1. 双仓库解耦与物理契约隔离
 
-Meon Studio 在架构上执行**双层解耦**——上游将「编排控制面」与「内容转译规则」拆分为两个独立开源仓库，下游将「本地控制面」与「公网静态站」完全分仓隔离：
+Meonode 在架构上执行**双层解耦**——上游将「编排控制面」与「内容转译规则」拆分为两个独立开源仓库，下游将「本地控制面」与「公网静态站」完全分仓隔离：
 
 | 独立仓库 | 定位与职责边界 | 获取与复用方式 |
 | :--- | :--- | :--- |
-| **[`meon-studio`](https://github.com/heyMeons/meon-studio)**（本仓库 · [Releases ↗](https://github.com/heyMeons/meon-studio/releases)） | **Agent 时代本地 CMS 控制与发布操作面板**：承担只读沙盒调度、`agy` CLI 流式编排、SSOT/SQLite 控制面、同屏校样与双向图谱、Skill 防膨胀进化治理、Lab/`llms*.txt` 同步与两段式安全发版 | 克隆部署于本地回环 `127.0.0.1:4390`，或通过 Antigravity MCP 插件按需唤醒 |
-| **[`meon-portfolio-case`](https://github.com/heyMeons/meon-portfolio-case)**（独立开源 Skill） | **核心内容转译与预检引擎**：将设计稿（Figma / Sketch）、提案文档（PDF / Keynote / PPTX）或自研代码仓库编译为风格解耦的 MDX 专著与微缩交互沙盒，自带 `preflight-qa.py` 自动化预检脚本 | 既可接入 Meon Studio 驱动生产与质检，也可单独 `git clone` 至 `~/.gemini/config/skills/` 独立使用，或在 `config/skills-registry.json` 中自由替换为其他自定义 Skill |
+| **[`Meonode`](https://github.com/heyMeons/Meonode)**（本仓库 · [Releases ↗](https://github.com/heyMeons/Meonode/releases)） | **Agent 时代本地 CMS 控制与发布操作面板**：承担只读沙盒调度、`agy` CLI 流式编排、SSOT/SQLite 控制面、同屏校样与双向图谱、Skill 防膨胀进化治理、Lab/`llms*.txt` 同步与两段式安全发版 | 克隆部署于本地回环 `127.0.0.1:4390`，或通过 Antigravity MCP 插件按需唤醒 |
+| **[`meon-portfolio-case`](https://github.com/heyMeons/meon-portfolio-case)**（独立开源 Skill） | **核心内容转译与预检引擎**：将设计稿（Figma / Sketch）、提案文档（PDF / Keynote / PPTX）或自研代码仓库编译为风格解耦的 MDX 专著与微缩交互沙盒，自带 `preflight-qa.py` 自动化预检脚本 | 既可接入 Meonode 驱动生产与质检，也可单独 `git clone` 至 `~/.gemini/config/skills/` 独立使用，或在 `config/skills-registry.json` 中自由替换为其他自定义 Skill |
 
-与此同时，Meon Studio（`$STUDIO_ROOT`）与目标公网静态站（`<YOUR_SITE_REPO>`）完全分仓运行，不存在共享数据库或运行时耦合，仅通过三项确定性契约交互：
+与此同时，Meonode（`$STUDIO_ROOT`）与目标公网静态站（`<YOUR_SITE_REPO>`）完全分仓运行，不存在共享数据库或运行时耦合，仅通过三项确定性契约交互：
 
 1. **内容契约**：共享 JSON Schema（`schema/content.schema.json`）约束四轨 MDX Frontmatter 与扩展字段，编译期与运行时同源校验。
 2. **同步桥脚本**：Stage 1 发布时驱动目标站内的 `site/scripts/sync-studio.mjs`，按累计集合精确同步受控静态目录、清单、`lab-slides.json` 与 `llms*.txt`。
@@ -134,7 +131,7 @@ draft / generating ──▶ [qa_failed | needs_decision]
 - **痛点**：纯源码编辑器看不到真实页面排版、移动端折行与明暗适配；跨篇互链易成死链；快速切稿易引发异步竞态闪屏。
 - **交互闭环**：
   - `InspectorPane` 在单屏聚合 `预览` / `信息` / `正文` / `代码`（仅 `vibe` 轨可见）/ `素材与质检` 5 模式，未保存标签亮琥珀点。
-  - 预览区支持**桌面 / `390px` 移动端**视口切换与**画布独立浅/深主题切换**（经 URL `?theme=` 与 `postMessage({ type: 'meon-studio-theme' })` 透传，不干扰工作台自身外观）。
+  - 预览区支持**桌面 / `390px` 移动端**视口切换与**画布独立浅/深主题切换**（经 URL `?theme=` 与跨 iframe `postMessage` 主题消息透传，不干扰工作台自身外观）。
   - `信息` 标签除编辑 Frontmatter 与仅留本地的审阅备注外，同屏展示**「引用了（`relations`）」**与**「被引用（`backlinks`）」**芯片，点击即可在 `works/atlas-grid-engine`、`vibe/kinetic-proof-grid`、`opensource/mono-keymap` 之间跨轨道直跳。
 - **底层机制（`server/qa.ts`、`server/schema.ts`、`server/db.ts`）**：
   - **四层确定性 QA（`runItemQa`）**：① `parseMdx` + Zod `FrontmatterSchema` 契约校验（kebab-case Slug、`taxonomy ≤ 32` 字符及各轨扩展块）；② 核验 `./assets/*` 实存，对 `vibe` 轨道检查入口 HTML 并静态拦截硬编码密钥（`AIza` / `sk-` / `ghp_`）；③ 对含 `index.html` 的 `works` 条目派发 `preflight-qa.py`（硬超时 `30s`），检查 6 类规则（资产完整性、跨篇 `../` 链接可达性、元信息泄露、Tailwind Play CDN 陷阱、统一 CMS 外壳与 7 级 `--cms-fs-*` 字阶、正文泄露）；④ 区分阻断项（`schemaErrors` / `scriptIssues`）与提示项（`warnings`）落库。
@@ -170,10 +167,7 @@ draft / generating ──▶ [qa_failed | needs_decision]
 
 ### 场景 5：两段式发布闸门、物理滑动确认与 `llms*.txt` 自动生成
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/release-gate-dark.png" />
-  <img src="./docs/assets/release-gate-light.png" alt="Meon Studio 两段式安全发布闸门与 Slide-to-Confirm 物理滑动确认" width="100%" />
-</picture>
+<img src="./docs/assets/release-gate-meonode.png" alt="Meonode 两段式安全发布闸门与 Slide-to-Confirm 物理滑动确认" width="100%" />
 
 - **痛点**：静态站直推 `main` 容错率为零；增量同步脚本容易误删历史上线作品或遗漏 `llms.txt` / Lab / 排序漂移；误点一次按钮即可触发生产发版。
 - **两段式过闸闭环（`DeployView` + `SlideToConfirm` + `server/publisher.ts` + `server/llms.ts`）**：
@@ -200,14 +194,14 @@ draft / generating ──▶ [qa_failed | needs_decision]
 
 ## 四、Antigravity MCP 插件形态（零常驻按需启停）
 
-[`antigravity-plugin/`](./antigravity-plugin/) 将 Meon Studio 封装为标准 Antigravity MCP App 插件，解决本地服务常驻占内存、手动启停割裂与 iframe 外链被拦截三个问题：
+[`antigravity-plugin/`](./antigravity-plugin/) 将 Meonode 封装为标准 Antigravity MCP App 插件，解决本地服务常驻占内存、手动启停割裂与 iframe 外链被拦截三个问题：
 
-- **双入口与 5 个 MCP 工具**：提供全局入口（`global`）与辅助侧栏（`aux_pane`，`hideFloatingComposer: true`），暴露 `open_meon_studio`、`meon_studio_status`、`start_meon_studio`、`stop_meon_studio` 及内嵌专用的 `notify_meon_studio_teardown`。
+- **双入口与 5 个 MCP 工具**：提供全局入口（`global`）与辅助侧栏（`aux_pane`，`hideFloatingComposer: true`），暴露工作台打开、健康状态查询、启动、停止及内嵌卸载通知共 5 个 MCP 工具。
 - **单文件 CSP 宿主壳**：`build-ui.ts` 编译出单文件 `dist/app.html`（CSP 严格限定 `127.0.0.1:4390`），顶栏 `36px` 宿主条实时呈现 5 态（启动中 / 运行中含 PID 与篇数 / 停止中 / 已休眠 0 占用 / 异常）并自动同步宿主明暗主题与 CSS 变量。
 - **按需拉起与三层防僵尸**：
   1. 首次打开探测 `/api/health`，未运行时派生 `bun run server/index.ts` 并轮询至多 `7s` 等待就绪。
   2. 视图卸载（`onteardown` / `pagehide`）通知 `/api/runtime/teardown` 进入宽限休眠（默认宽限 `60s` / 插件传入空闲超时 `10m`）；**只要存在活跃 Agent 任务、Skill 合并任务或外部 SSE 连接（`activeJobs / activePromoting / activeSseClients > 0`），自动延后退出绝不中断任务**，且 `GET /api/health?probe=1` 探活不续命。
-  3. 停止前先以 `ps` 校验命令行确认确为 Meon Studio Bun 进程，先 `SIGTERM` 后 `SIGKILL`；MCP Server 退出或 `stdin` 关闭时自动级联清理托管子进程。
+  3. 停止前先以 `ps` 校验命令行确认确为 Meonode Bun 进程，先 `SIGTERM` 后 `SIGKILL`；MCP Server 退出或 `stdin` 关闭时自动级联清理托管子进程。
 - **跨 iframe 外链握手桥（`web/src/utils/openExternal.ts` ↔ `antigravity-plugin/app.ts`）**：内嵌工作台点击外链先经 `postMessage` 发起 `180ms` 超时握手，宿主校验 origin 与协议后回 `ack` 并调 `app.openLink` 唤起系统浏览器；宿主桥不可用或被拦截时自动降级复制链接到剪贴板并弹 Toast。
 
 ---
@@ -250,15 +244,14 @@ draft / generating ──▶ [qa_failed | needs_decision]
 ### 2. 双仓库获取与本地启动
 
 ```bash
-# 1. 获取 Meon Studio 控制面板本体（亦可前往 GitHub Releases 下载发行包）
-git clone https://github.com/heyMeons/meon-studio.git "$STUDIO_ROOT"
+# 1. 获取 Meonode 控制面板本体（亦可前往 GitHub Releases 下载发行包）
+git clone https://github.com/heyMeons/Meonode.git
 
 # 2. 安装独立开源的核心内容转译 Skill（含 preflight-qa.py；也可单独使用或按需替换）
 git clone https://github.com/heyMeons/meon-portfolio-case.git ~/.gemini/config/skills/meon-portfolio-case
 
 # 3. 安装依赖、构建前端产物并启动本地控制面（仅监听 127.0.0.1:4390）
-cd "$STUDIO_ROOT"
-bun install
+cd Meonode && bun install
 bun run build
 bun run start
 ```
@@ -284,27 +277,20 @@ cd $STUDIO_ROOT/antigravity-plugin && bun install && bun run build:ui
 
 ### 3. 环境变量与本地路径配置
 
-复制 `.env.example` 为 `.env`（已默认 `.gitignore` 忽略），按本机环境按需覆盖以下环境变量：
+**运行时环境变量（代码原生读取）**：
 
-| 环境变量 | 生效模块 | 默认值 | 说明 |
+| 环境变量项 | 生效模块 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- |
 | `STUDIO_PORT` | `server/config.ts` | `4390` | 本地控制面 HTTP/SSE 监听端口（始终绑定 `127.0.0.1`） |
-| `MEON_STUDIO_AGY_BIN` | `server/config.ts` | 自动探测 `~/.local/bin/agy` 或 `agy` | 本机 `agy` CLI 路径或可执行名 |
-| `MEON_STUDIO_SKILLS_ROOT` | `server/config.ts` | `~/.gemini/config/skills` | Agent Skill 根目录（支持 `~` 展开） |
-| `MEON_STUDIO_READONLY_ROOT` | `server/config.ts` | `<STUDIO_ROOT>/data/readonly-inbox` | 可选只读素材归档根目录（仅单向拷贝进沙盒） |
-| `MEON_STUDIO_SITE_REPO` | `server/config.ts` | `../my-site` | 目标静态站 Git 仓库路径 |
-| `MEON_STUDIO_SITE_URL` / `MEON_STUDIO_SITE_NAME` | `server/config.ts` / `llms.ts` / `publisher.ts` | 空 / `目标站点` | 目标站点公网域名与展示名称 |
-| `MEON_STUDIO_DEBUG_URL` / `MEON_STUDIO_DEPLOY_CONSOLE_URL` | `server/site-verifier.ts` | 空 | 可选云端调试预览链接与部署控制台快捷入口（亦可在 UI 中配置） |
-| `MEON_STUDIO_PII_PATTERNS` | `server/llms.ts` | 空 | 可选逗号分隔自定义敏感正则/关键词，写入 `llms*.txt` 前自动阻断 |
-| `MEON_STUDIO_RELEASE_PASSPHRASE` | `server/publisher.ts` | 空 | 可选 Stage 2 发布 API 口令（UI 物理滑块默认以 `confirmed: true` 触发） |
-| `MEON_STUDIO_IDLE_TTL_MS` | `server/index.ts` / 插件 | `0`（独立）/ `600000`（插件托管） | 无活跃请求与任务时的自动休眠空闲超时（毫秒，`0` 表示不自动退出） |
-| `MEON_STUDIO_TEARDOWN_GRACE_MS` | `server/index.ts` / 插件 | `60000` | 插件视图关闭后的宽限休眠倒计时（毫秒） |
-| `MEON_STUDIO_DIR` / `MEON_STUDIO_PORT` | `antigravity-plugin/mcp-server.ts` | `${PLUGIN_ROOT}/..` / `4390` | Antigravity 插件拉起工作台时的根目录与本地回环端口 |
+| 空闲休眠超时 (`IDLE_TTL_MS`) | `server/index.ts` / 插件 | `0`（独立）/ `600000`（插件托管） | 无活跃请求与任务时的自动休眠超时（毫秒，`0` 表示不自动退出；完整变量名见 `.env.example`） |
+| 卸载宽限时间 (`TEARDOWN_GRACE_MS`) | `server/index.ts` / 插件 | `60000` | 插件视图关闭后的宽限休眠倒计时（毫秒；完整变量名见 `.env.example`） |
+| 插件根目录与端口 | `antigravity-plugin/mcp-server.ts` | `$STUDIO_ROOT` / `4390` | Antigravity 插件按需拉起工作台时的项目根目录与回环端口 |
 
-**规则与档案配置**：
+**本机路径与规则配置（迁移至新环境时按实际目录调整）**：
 
-- `config/skills-registry.json`：配置四轨栏目默认绑定的 Skill（相对 `MEON_STUDIO_SKILLS_ROOT` 解析）与本机 `agy` CLI 可用模型选项（默认 `default` 复用本机 CLI 默认模型，亦可通过 `MEON_STUDIO_DEFAULT_MODEL` 指定）。
-- `config/profile-llms.json`：可从 [`config/profile-llms.example.json`](./config/profile-llms.example.json) 复制创建，配置 `llms.txt` / `llms-full.txt` 导出的公开概览头部（已忽略不入 Git；缺失时优雅回退至示例模板，并受 `server/llms.ts` PII 断言保护）。
+- `.env`（复制自 [`.env.example`](./.env.example)，已默认忽略不入库）与 `server/config.ts`：通过环境变量配置本机 `AGY_BIN`、`SKILLS_ROOT`（默认 `~/.gemini/config/skills`）、只读素材归档目录 `<READONLY_ARCHIVE_DIR>` 与目标静态站仓库路径 `<YOUR_SITE_REPO>`。
+- `config/skills-registry.json`：配置四轨栏目默认绑定的 Skill（相对 `SKILLS_ROOT` 解析）与本机 `agy` CLI 可用模型选项（默认 `default` 复用本机 CLI 默认模型）。
+- `config/profile-llms.json`：可从 [`config/profile-llms.example.json`](./config/profile-llms.example.json) 复制创建（已忽略不入库；缺失时自动回退至示例模板），配置 `llms.txt` / `llms-full.txt` 导出的公开概览头部，并受 `server/llms.ts` PII 断言保护。
 - 线上巡检目标域名与临时调试地址在工作台 `已上线 → 配置检测目标` 中写入本地 SQLite `studio_settings` 表，不入 Git 仓库。
 
 ### 4. 项目目录结构
@@ -342,16 +328,16 @@ $STUDIO_ROOT/
 
 ## 七、独立交互展示站预览
 
-[`site/index.html`](./site/index.html) 是一套零依赖、零构建步骤的独立产品展示站（纯原生 HTML + CSS + JS），包含三处全脱敏可操作体验与双仓库直达入口：
+独立产品站预设域名为 **`node.meon.uno`**（备案解析完成后上线）；当前可直接打开本地 [`site/index.html`](./site/index.html) 预览。这是一套零依赖、零构建步骤的纯原生展示站（HTML + CSS + JS），包含三处全脱敏可操作体验与双仓库直达入口：
 
 1. **单线工作台模拟舱**：内置自动演示浮层（可一键关闭或随时手动接管），支持切工位、切审阅视口（桌面/`390px` 移动）与画布独立浅/深透传。
 2. **双模式安全闸门沙盒**：一键切换「两段式发布闸门（勾选打包 + 拖拽 `88%` 红色物理滑块）」与「Skill 受控进化（清理噪音 → 5 阶段合并 → `unified diff` → 一键回滚）」。
-3. **滚动漏斗物理与弹簧手风琴**：实时计算漏斗形变与 12 枚刚体胶囊碰撞堆积，配 6 项核心架构问答与 Meon Studio / `meon-portfolio-case` 双仓库快速复制入口。
+3. **滚动漏斗物理与弹簧手风琴**：实时计算漏斗形变与 12 枚刚体胶囊碰撞堆积，配 6 项核心架构问答与 Meonode / `meon-portfolio-case` 双仓库快速复制入口。
 
 可直接双击打开 `site/index.html`，或在项目根目录启动本地静态服务预览：
 
 ```bash
-python3 -m http.server 8080 --directory $STUDIO_ROOT/site
+python3 -m http.server 8080 --directory ./site
 ```
 
 ---

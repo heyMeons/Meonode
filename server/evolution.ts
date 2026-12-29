@@ -484,7 +484,7 @@ export function startPromoteProposal(
     : '请严格执行去重与冲突消解，禁止只增不减造成规范臃肿。';
 
   const prompt = [
-    `你正在执行 Meon Studio 批准的 Skill 自我进化晋升任务（目标 Skill：${proposal.skill_id}，目录：${skillDir}）。`,
+    `你正在执行 Meonode 批准的 Skill 自我进化晋升任务（目标 Skill：${proposal.skill_id}，目录：${skillDir}）。`,
     protocolNote,
     `【已批准进化提案】`,
     `- 标题：${proposal.title}`,
@@ -681,7 +681,7 @@ const CLUSTER_RULES: ClusterRule[] = [
     skillId: 'meon-portfolio-case',
     targetFile: 'scripts/preflight-qa.py',
     plainTitle: '工作台自身脚本优化项（不属于 Skill 规则）',
-    problemPlain: '这些提案聊的是 Meon Studio 批量提取脚本的抽图细节（如多目录抽样比例、排除抽帧目录等），不是写文章的 Skill 规则。',
+    problemPlain: '这些提案聊的是 Meonode 批量提取脚本的抽图细节（如多目录抽样比例、排除抽帧目录等），不是写文章的 Skill 规则。',
     withoutIt: '不放进 Skill 完全没影响，反而能防止把工程脚本细节塞进 AI 提示词里造成臃肿。',
     withIt: '建议直接忽略出 Skill 收件箱，后续真需要时改工作台脚本即可。',
     mergedDirective: '仅作参考，不建议并入全局 Skill 文档。',
@@ -905,7 +905,7 @@ export function startPromoteCluster(
     .join('\n');
 
   const prompt = [
-    `你正在执行 Meon Studio 批准的批量聚合 Skill 进化任务（目标 Skill：${cluster.skillId}，目录：${skillDir}）。`,
+    `你正在执行 Meonode 批准的批量聚合 Skill 进化任务（目标 Skill：${cluster.skillId}，目录：${skillDir}）。`,
     protocolNote,
     `【已批准聚合主题】${cluster.plainTitle}（由 ${cluster.hitCount} 条真实项目实测共性聚合）`,
     `【合并落地指引】${cluster.mergedDirective}`,

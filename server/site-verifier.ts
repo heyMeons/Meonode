@@ -479,7 +479,7 @@ async function fetchWithRedirects(
     try {
       const parsedCurrent = new URL(currentUrl);
       const headers: Record<string, string> = {
-        'User-Agent': 'Meon-Studio-SiteVerifier/1.0',
+        'User-Agent': 'Meonode-SiteVerifier/1.0',
         Accept: 'text/html,application/xhtml+xml,text/plain,*/*;q=0.8',
       };
       if (parsedCurrent.origin === options.allowedOrigin && options.cookieJar.size > 0) {

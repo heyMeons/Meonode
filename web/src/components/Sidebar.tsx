@@ -22,7 +22,7 @@ import { Modal } from './Modal';
 export const UNCATEGORIZED_KEY = '__uncategorized__';
 export const ITEM_DRAG_MIME = 'application/x-meon-item';
 
-const TREE_OPEN_STORAGE_KEY = 'meon-studio:tree-open';
+const TREE_OPEN_STORAGE_KEY = 'meonode:tree-open';
 const RESERVED_CATEGORY_NAMES = new Set(['全部', '未分类', UNCATEGORIZED_KEY]);
 
 export type MainView =
@@ -437,7 +437,7 @@ export function Sidebar({
       <div className="brand-bar">
         <div className="brand-title">
           <span className="brand-mark">M</span>
-          <span>Meon Studio</span>
+          <span>Meonode</span>
         </div>
         <button
           type="button"

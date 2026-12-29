@@ -13,7 +13,7 @@ import {
 } from '@modelcontextprotocol/sdk/types.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const APP_URI = 'ui://meon-studio/app.html';
+const APP_URI = 'ui://meonode/app.html';
 const APP_HTML_PATH = path.join(__dirname, 'dist', 'app.html');
 const STUDIO_DIR = process.env.MEON_STUDIO_DIR
   ? path.resolve(process.env.MEON_STUDIO_DIR)
@@ -45,7 +45,7 @@ function parseDataDir(): string {
 const DATA_DIR = parseDataDir();
 fs.mkdirSync(DATA_DIR, { recursive: true });
 const PID_FILE = path.join(DATA_DIR, 'server.pid');
-const LOG_FILE = path.join(DATA_DIR, 'meon-studio.log');
+const LOG_FILE = path.join(DATA_DIR, 'meonode.log');
 
 function appendLifecycleLog(message: string) {
   try {
@@ -102,7 +102,7 @@ function isMeonStudioProcess(pid: number): boolean {
   if (!cmd) return false;
   return (
     cmd.includes('server/index.ts') ||
-    cmd.includes('meon-studio')
+    cmd.includes('meonode')
   ) && /bun/i.test(cmd);
 }
 
@@ -189,7 +189,7 @@ async function ensureStudioRunning(): Promise<{
   }
 
   if (!fs.existsSync(path.join(STUDIO_DIR, 'server', 'index.ts'))) {
-    throw new Error(`未找到 Meon Studio 目录或服务端入口: ${STUDIO_DIR}/server/index.ts`);
+    throw new Error(`未找到 Meonode 目录或服务端入口: ${STUDIO_DIR}/server/index.ts`);
   }
 
   const logFd = fs.openSync(LOG_FILE, 'a');
@@ -244,7 +244,7 @@ async function ensureStudioRunning(): Promise<{
     // ignore
   }
   throw new Error(
-    `Meon Studio 启动超时（端口 ${STUDIO_PORT} 未就绪）${logTail ? `\n最近日志：\n${logTail}` : ''}`
+    `Meonode 启动超时（端口 ${STUDIO_PORT} 未就绪）${logTail ? `\n最近日志：\n${logTail}` : ''}`
   );
 }
 
@@ -385,7 +385,7 @@ const UI_RESOURCE_META = {
 };
 
 const server = new Server(
-  { name: 'meon-studio-plugin', version: '0.1.0' },
+  { name: 'meonode-plugin', version: '0.1.0' },
   {
     capabilities: {
       tools: {},
@@ -397,10 +397,10 @@ const server = new Server(
 server.setRequestHandler(ListToolsRequestSchema, async () => ({
   tools: [
     {
-      name: 'open_meon_studio',
-      title: 'Meon Studio',
+      name: 'open_meonode',
+      title: 'Meonode',
       description:
-        '打开 Meon Studio 本地化 Agent-CMS 工作台；若本地 4390 服务尚未运行，将自动按需启动并在界面中提供一键关闭释放资源按钮。',
+        '打开 Meonode 本地化 Agent-CMS 工作台；若本地 4390 服务尚未运行，将自动按需启动并在界面中提供一键关闭释放资源按钮。',
       inputSchema: {
         type: 'object',
         properties: {},
@@ -412,16 +412,16 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
         },
         'com.google.antigravity/ui': {
           entrypoints: [
-            { type: 'global', title: 'Meon Studio' },
-            { type: 'aux_pane', title: 'Meon Studio', hideFloatingComposer: true },
+            { type: 'global', title: 'Meonode' },
+            { type: 'aux_pane', title: 'Meonode', hideFloatingComposer: true },
           ],
         },
       },
     },
     {
-      name: 'meon_studio_status',
-      title: '查询 Meon Studio 服务状态',
-      description: '检查本地 Meon Studio (127.0.0.1:4390) 是否正在运行及当前内容/提案统计。',
+      name: 'meonode_status',
+      title: '查询 Meonode 服务状态',
+      description: '检查本地 Meonode (127.0.0.1:4390) 是否正在运行及当前内容/提案统计。',
       inputSchema: {
         type: 'object',
         properties: {},
@@ -434,9 +434,9 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
       },
     },
     {
-      name: 'start_meon_studio',
-      title: '启动 Meon Studio 后台服务',
-      description: '按需启动本地 Meon Studio HTTP 服务（127.0.0.1:4390）。',
+      name: 'start_meonode',
+      title: '启动 Meonode 后台服务',
+      description: '按需启动本地 Meonode HTTP 服务（127.0.0.1:4390）。',
       inputSchema: {
         type: 'object',
         properties: {},
@@ -449,9 +449,9 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
       },
     },
     {
-      name: 'stop_meon_studio',
-      title: '关闭 Meon Studio 后台服务',
-      description: '安全关闭本地 Meon Studio HTTP 服务（释放 4390 端口与后台内存占用）。',
+      name: 'stop_meonode',
+      title: '关闭 Meonode 后台服务',
+      description: '安全关闭本地 Meonode HTTP 服务（释放 4390 端口与后台内存占用）。',
       inputSchema: {
         type: 'object',
         properties: {},
@@ -464,8 +464,8 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
       },
     },
     {
-      name: 'notify_meon_studio_teardown',
-      title: '通知 Meon Studio 视图卸载',
+      name: 'notify_meonode_teardown',
+      title: '通知 Meonode 视图卸载',
       description: '仅限内嵌视图卸载时调用，通知本地服务进入空闲休眠倒计时（若存在活跃任务或外部 SSE 连接则自动延后）。',
       inputSchema: {
         type: 'object',
@@ -487,8 +487,8 @@ server.setRequestHandler(ListResourcesRequestSchema, async () => ({
   resources: [
     {
       uri: APP_URI,
-      name: 'Meon Studio App',
-      description: 'Meon Studio 本地内容与 Agent 工作台内嵌宿主壳',
+      name: 'Meonode App',
+      description: 'Meonode 本地内容与 Agent 工作台内嵌宿主壳',
       mimeType: 'text/html;profile=mcp-app',
       _meta: UI_RESOURCE_META,
     },
@@ -515,22 +515,27 @@ server.setRequestHandler(ReadResourceRequestSchema, async (request) => {
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
   const { name } = request.params;
 
-  if (name === 'open_meon_studio' || name === 'start_meon_studio') {
+  if (
+    name === 'open_meonode' ||
+    name === 'start_meonode' ||
+    name === 'open_meon_studio' ||
+    name === 'start_meon_studio'
+  ) {
     const res = await ensureStudioRunning();
     return {
       content: [
         {
           type: 'text',
           text: res.startedNow
-            ? `已按需启动 Meon Studio（${res.url}，PID ${res.pid ?? '-'}，共 ${res.totalItems} 篇内容，${res.pendingEvolutionCount} 条待审 Skill 提案）。`
-            : `Meon Studio 运行中（${res.url}，PID ${res.pid ?? '-'}，共 ${res.totalItems} 篇内容，${res.pendingEvolutionCount} 条待审 Skill 提案）。`,
+            ? `已按需启动 Meonode（${res.url}，PID ${res.pid ?? '-'}，共 ${res.totalItems} 篇内容，${res.pendingEvolutionCount} 条待审 Skill 提案）。`
+            : `Meonode 运行中（${res.url}，PID ${res.pid ?? '-'}，共 ${res.totalItems} 篇内容，${res.pendingEvolutionCount} 条待审 Skill 提案）。`,
         },
       ],
       structuredContent: res,
     };
   }
 
-  if (name === 'meon_studio_status') {
+  if (name === 'meonode_status' || name === 'meon_studio_status') {
     const health = await fetchHealth(800, true);
     const pid = health ? resolveRunningPid() : null;
     const summary = buildStatusSummary(health, pid);
@@ -540,30 +545,30 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
           type: 'text',
           text:
             summary.status === 'running'
-              ? `Meon Studio 运行中（${summary.url}，PID ${summary.pid ?? '-'}）。`
-              : `Meon Studio 当前已关闭（端口 ${summary.port} 空闲）。`,
+              ? `Meonode 运行中（${summary.url}，PID ${summary.pid ?? '-'}）。`
+              : `Meonode 当前已关闭（端口 ${summary.port} 空闲）。`,
         },
       ],
       structuredContent: summary,
     };
   }
 
-  if (name === 'stop_meon_studio') {
+  if (name === 'stop_meonode' || name === 'stop_meon_studio') {
     const res = await stopStudioServer();
     return {
       content: [
         {
           type: 'text',
           text: res.alreadyStopped
-            ? `Meon Studio 本就处于关闭状态（端口 ${res.port} 空闲）。`
-            : `已安全关闭 Meon Studio 后台服务（释放端口 ${res.port}，结束 PID: ${res.killedPids.join(', ')}）。`,
+            ? `Meonode 本就处于关闭状态（端口 ${res.port} 空闲）。`
+            : `已安全关闭 Meonode 后台服务（释放端口 ${res.port}，结束 PID: ${res.killedPids.join(', ')}）。`,
         },
       ],
       structuredContent: res,
     };
   }
 
-  if (name === 'notify_meon_studio_teardown') {
+  if (name === 'notify_meonode_teardown' || name === 'notify_meon_studio_teardown') {
     const source =
       typeof request.params.arguments?.source === 'string'
         ? request.params.arguments.source

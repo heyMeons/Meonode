@@ -1,6 +1,7 @@
 {
-  "name": "meon-studio-antigravity-plugin",
+  "name": "meonode-antigravity-plugin",
   "version": "0.1.0",
+  "description": "Meonode Antigravity MCP App Plugin",
   "license": "MIT",
   "type": "module",
   "scripts": {

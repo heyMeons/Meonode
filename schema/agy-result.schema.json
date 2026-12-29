@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Meon Studio Agy Structured Job Result",
+  "title": "Meonode Agy Structured Job Result",
   "type": "object",
   "required": ["slug", "collection", "summary", "filesChanged", "evolutionProposals"],
   "properties": {

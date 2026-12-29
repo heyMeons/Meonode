@@ -21,14 +21,14 @@ let state: StudioState = {
   url: DEFAULT_URL,
   port: 4390,
   pid: null,
-  message: '正在连接 Meon Studio 本地工作台…',
+  message: '正在连接 Meonode 本地工作台…',
 };
 
 let receivedToolPayload = false;
 let iframeMountedUrl: string | null = null;
 let teardownNotified = false;
 
-const app = new App({ name: 'Meon Studio', version: '0.1.0' }, {});
+const app = new App({ name: 'Meonode', version: '0.1.0' }, {});
 
 const $dot = document.getElementById('status-dot')!;
 const $meta = document.getElementById('status-meta')!;
@@ -88,7 +88,7 @@ function render() {
       iframe.id = 'studio-frame';
       iframe.className = 'studio-frame';
       iframe.src = `${state.url}/`;
-      iframe.title = 'Meon Studio';
+      iframe.title = 'Meonode';
       iframe.setAttribute('allow', 'clipboard-read; clipboard-write');
       $viewport.appendChild(iframe);
     }
@@ -101,7 +101,7 @@ function render() {
       <div class="empty-state">
         <div class="spinner"></div>
         <div class="empty-title">${
-          state.status === 'starting' ? '正在按需启动 Meon Studio' : '正在关闭 Meon Studio 后台服务'
+          state.status === 'starting' ? '正在按需启动 Meonode' : '正在关闭 Meonode 后台服务'
         }</div>
         <div class="empty-desc">${escapeHtml(
           state.message || (state.status === 'starting' ? '首次启动约需 1 秒，请稍候…' : '正在释放本地 4390 端口…')
@@ -115,10 +115,10 @@ function render() {
     $viewport.innerHTML = `
       <div class="empty-state">
         <div class="badge-stopped">已休眠 · 端口 ${state.port} 已释放</div>
-        <div class="empty-title">Meon Studio 后台服务已关闭</div>
+        <div class="empty-title">Meonode 后台服务已关闭</div>
         <div class="empty-desc">本地 Bun 服务进程已安全退出，不再常驻占用内存或端口。需要继续编排内容、审阅文章或管理 Skill 进化时，点击下方按钮即可瞬间拉起。</div>
         <div class="empty-actions">
-          <button id="center-start-btn" class="btn btn-primary btn-lg" type="button">启动 Meon Studio</button>
+          <button id="center-start-btn" class="btn btn-primary btn-lg" type="button">启动 Meonode</button>
         </div>
       </div>
     `;
@@ -131,8 +131,8 @@ function render() {
   $viewport.innerHTML = `
     <div class="empty-state">
       <div class="badge-error">启动失败</div>
-      <div class="empty-title">无法连接到本地 Meon Studio</div>
-      <div class="empty-desc">${escapeHtml(state.message || '请确认 MEON_STUDIO_DIR 指向的 Meon Studio 目录可访问后重试。')}</div>
+      <div class="empty-title">无法连接到本地 Meonode</div>
+      <div class="empty-desc">${escapeHtml(state.message || '请确认 MEON_STUDIO_DIR 指向的 Meonode 目录可访问后重试。')}</div>
       <div class="empty-actions">
         <button id="center-retry-btn" class="btn btn-primary btn-lg" type="button">重新启动</button>
       </div>
@@ -190,7 +190,7 @@ async function handleStart() {
   state = { ...state, status: 'starting', message: '正在按需拉起本地 4390 服务…' };
   render();
   try {
-    const res = await app.callServerTool({ name: 'start_meon_studio', arguments: {} });
+    const res = await app.callServerTool({ name: 'start_meonode', arguments: {} });
     if (res.isError) {
       throw new Error(extractText(res) || '启动失败');
     }
@@ -206,10 +206,10 @@ async function handleStart() {
 }
 
 async function handleStop() {
-  state = { ...state, status: 'stopping', message: '正在向 Meon Studio 发送停止信号…' };
+  state = { ...state, status: 'stopping', message: '正在向 Meonode 发送停止信号…' };
   render();
   try {
-    const res = await app.callServerTool({ name: 'stop_meon_studio', arguments: {} });
+    const res = await app.callServerTool({ name: 'stop_meonode', arguments: {} });
     if (res.isError) {
       throw new Error(extractText(res) || '关闭失败');
     }
@@ -235,7 +235,7 @@ function notifyHostTeardown(source: string): Promise<void> {
   if (teardownNotified || state.status !== 'running') return Promise.resolve();
   teardownNotified = true;
   return app
-    .callServerTool({ name: 'notify_meon_studio_teardown', arguments: { source } })
+    .callServerTool({ name: 'notify_meonode_teardown', arguments: { source } })
     .then(() => undefined)
     .catch(() => undefined);
 }
@@ -265,7 +265,7 @@ window.addEventListener('message', (event: MessageEvent) => {
   const data = event.data as { type?: unknown; url?: unknown; reqId?: unknown } | null;
   if (
     !data ||
-    data.type !== 'meon-studio-open-link' ||
+    data.type !== 'meonode-open-link' ||
     typeof data.url !== 'string' ||
     !/^https?:\/\//i.test(data.url)
   ) {
@@ -274,7 +274,7 @@ window.addEventListener('message', (event: MessageEvent) => {
 
   try {
     (event.source as Window | null)?.postMessage(
-      { type: 'meon-studio-open-link-ack', reqId: data.reqId },
+      { type: 'meonode-open-link-ack', reqId: data.reqId },
       event.origin
     );
   } catch {
@@ -290,7 +290,7 @@ window.addEventListener('message', (event: MessageEvent) => {
 app.ontoolinput = () => {
   receivedToolPayload = true;
   if (state.status !== 'running') {
-    state = { ...state, status: 'starting', message: '正在检查并启动 Meon Studio 本地服务…' };
+    state = { ...state, status: 'starting', message: '正在检查并启动 Meonode 本地服务…' };
     render();
   }
 };
@@ -301,7 +301,7 @@ app.ontoolresult = (result) => {
     state = {
       ...state,
       status: 'error',
-      message: extractText(result) || '打开 Meon Studio 失败',
+      message: extractText(result) || '打开 Meonode 失败',
     };
     render();
     return;
@@ -325,7 +325,7 @@ if (ctx?.styles?.variables) applyHostStyleVariables(ctx.styles.variables);
 setTimeout(() => {
   if (!receivedToolPayload && state.status === 'starting') {
     void app
-      .callServerTool({ name: 'meon_studio_status', arguments: {} })
+      .callServerTool({ name: 'meonode_status', arguments: {} })
       .then((res) => {
         const sc = res.structuredContent as Record<string, unknown> | undefined;
         if (sc?.status === 'running') {

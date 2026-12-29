@@ -325,7 +325,7 @@ function buildAgentPrompt(job: JobRow, inputDir: string): string {
 - 如果本次素材或需求暴露出当前 Skill 未覆盖的新盲区（如新硬件形态、新交互范式、新源文件解析法或防雷规则），请先在本次产物中“就地试炼”出最优实现，再把提炼出的进化建议填入最终 JSON 输出的 evolutionProposals 数组中（无盲区则返回空数组 []）。`;
 
   return [
-    `你正在由 Meon Studio 本地 Agent-CMS 工作台调度执行 [${job.kind === 'revise' ? '二次修订' : '新建编排'}] 任务（轨道：${job.collection}）。`,
+    `你正在由 Meonode 本地 Agent-CMS 工作台调度执行 [${job.kind === 'revise' ? '二次修订' : '新建编排'}] 任务（轨道：${job.collection}）。`,
     skillHint,
     `只读输入素材目录（如非空）：${inputDir}。严禁访问或写入原始 NAS 目录。`,
     outputTarget,

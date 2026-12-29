@@ -1,10 +1,10 @@
 # Changelog
 
-All notable changes to **Meon Studio** will be documented in this file.
+All notable changes to **Meonode** will be documented in this file.
 
 ## [v0.1.0] - 2026-12-29
 
-Initial open-source release of **Meon Studio** — a local-first Agent-CMS control plane built with Bun, SQLite WAL, React 19, and TypeScript.
+Initial open-source release of **Meonode** (`https://github.com/heyMeons/Meonode`) — a local-first Agent-CMS control plane built with Bun, SQLite WAL, React 19, and TypeScript.
 
 ### Highlights
 
@@ -15,5 +15,5 @@ Initial open-source release of **Meon Studio** — a local-first Agent-CMS contr
 - **Anti-Bloat Skill Evolution**: Clusters proposals into `must / optional / skip` decision cards, enforces per-skill serialized backup-before-merge with `diff -ruN` audit trails, and supports cascading rollback.
 - **Two-Stage Controlled Publisher & `llms*.txt`**: Process-level Git mutex lock, Stage 1 isolated `content/sync-*` branch build & static quota validation, Stage 2 `SlideToConfirm` (88% threshold) merge/push gate, and deterministic `llms.txt` / `llms-full.txt` export with configurable PII guards.
 - **Live Verification & Same-Origin Local Preview**: Multi-dimensional local/remote probe with 30s caching and read-only local `site/dist` mounting.
-- **Antigravity MCP Plugin & Standalone Showcase**: On-demand MCP App host shell (`antigravity-plugin/`) with idle hibernation and zero-build interactive product showcase (`site/`).
+- **Antigravity MCP Plugin & Standalone Showcase**: On-demand MCP App host shell (`antigravity-plugin/`) with idle hibernation and zero-build interactive product showcase (`site/`, preset domain `node.meon.uno` pending DNS/ICP activation).
 - **Full Environment Parameterization**: All local paths, site URLs, model defaults, PII patterns, and optional release passphrases are configurable via environment variables (see `.env.example`).

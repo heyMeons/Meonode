@@ -1,12 +1,12 @@
 {
-  "name": "meon-studio",
-  "displayName": "Meon Studio",
+  "name": "meonode",
+  "displayName": "Meonode",
   "version": "0.1.0",
-  "description": "本地四轨内容管理、Agent 编排与 Skill 自我进化工作台（支持按需启动与一键关闭后台服务）。",
+  "description": "Meonode 本地四轨内容管理、Agent 编排与 Skill 自我进化工作台（支持按需启动与一键关闭后台服务）。",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "打开 Meon Studio 工作台审查待审案例与文章",
+    "打开 Meonode 工作台审查待审案例与文章",
     "查看当前 Skill 自我进化待审提案状态",
-    "启动或关闭本地 Meon Studio 后台服务"
+    "启动或关闭本地 Meonode 后台服务"
   ]
 }

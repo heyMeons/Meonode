@@ -73,7 +73,7 @@ function requestParentOpenLink(absUrl: string, timeoutMs = 180): Promise<boolean
       if (
         data &&
         typeof data === 'object' &&
-        (data as { type?: unknown }).type === 'meon-studio-open-link-ack' &&
+        (data as { type?: unknown }).type === 'meonode-open-link-ack' &&
         (data as { reqId?: unknown }).reqId === reqId
       ) {
         finish((data as { ok?: unknown }).ok !== false);
@@ -87,7 +87,7 @@ function requestParentOpenLink(absUrl: string, timeoutMs = 180): Promise<boolean
     window.addEventListener('message', onMessage);
     try {
       window.parent.postMessage(
-        { type: 'meon-studio-open-link', url: absUrl, reqId },
+        { type: 'meonode-open-link', url: absUrl, reqId },
         '*'
       );
     } catch {

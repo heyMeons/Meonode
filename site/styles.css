@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Meon Studio Official Site v2 — Warm Paper Surface + Cobalt Craft System
+   Meonode Official Site v2 — Warm Paper Surface + Cobalt Craft System
    Benchmark: savetoshelf.com spatial rhythm & tactile physics + Meon Cobalt
    ========================================================================== */
 
@@ -19,7 +19,7 @@
   --text-muted: #66665e;
   --text-faint: #8e8e85;
 
-  /* Meon Studio Cobalt Brand Accent */
+  /* Meonode Cobalt Brand Accent */
   --accent: #2563eb;
   --accent-ink: #fcfcfb;
   --accent-hover: #1d4ed8;
@@ -759,7 +759,7 @@ img, svg {
   color: var(--accent-soft-ink);
 }
 
-/* --- 1B. Built-In Meon Studio Workbench Cockpit --- */
+/* --- 1B. Built-In Meonode Workbench Cockpit --- */
 .workbench-wrap {
   max-width: 1120px;
   margin: 40px auto 0;

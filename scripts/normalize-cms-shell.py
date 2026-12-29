@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Deterministic CMS Article Shell & Typography Normalizer for Meon Studio.
+Deterministic CMS Article Shell & Typography Normalizer for Meonode.
 Standardizes all HTML previews (works, opensource, vibe, articles) and cleans
 dual numbering in both index.html and index.mdx while preserving 100% of custom
 body sections, visual showcase plates, diagrams, and interactive sandboxes.

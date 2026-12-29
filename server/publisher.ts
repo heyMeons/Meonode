@@ -757,7 +757,7 @@ export async function syncApprovedToContentBranch(
       throw new Error(`创建内容分支失败: ${checkoutRes.stderr}`);
     }
 
-    const tmpLlmsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'meon-studio-llms-'));
+    const tmpLlmsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'meonode-llms-'));
 
     const abortAndRestore = async () => {
       const r1 = await git(['reset', '--hard', 'HEAD']);
@@ -880,7 +880,7 @@ export async function syncApprovedToContentBranch(
         enActionParts.push('sync llms.txt');
       }
       const actionSummary = enActionParts.length > 0 ? enActionParts.join(', ') : 'reconcile live catalog';
-      const commitMsg = `content: ${actionSummary} from Meon Studio (${cumulativeKeys.size} total live)`;
+      const commitMsg = `content: ${actionSummary} from Meonode (${cumulativeKeys.size} total live)`;
 
       const commitRes = await git(['commit', '-m', commitMsg]);
       if (commitRes.code !== 0) {
@@ -951,7 +951,7 @@ export async function syncApprovedToContentBranch(
         '`site/public/llms*.txt`',
       ];
       const changesDraft = [
-        `## ${nowDate} — 从 Meon Studio ${headlineAction}至分支 \`${branchName}\``,
+        `## ${nowDate} — 从 Meonode ${headlineAction}至分支 \`${branchName}\``,
         `- **改动步骤**：经 \`site/scripts/sync-studio.mjs\` 对齐 \`site/public/studio-content/\`、更新 \`studio-manifest.json\`${liveDiffBefore.labChanged ? '、`lab-slides.json`（含 `/lab/` 展示配置与图标）' : ''} 与 \`llms*.txt\`（累计上线 ${cumulativeKeys.size} 篇${removedKeys.length > 0 ? `，本次清理下架 ${removedKeys.length} 篇` : ''}${liveDiffBefore.dirtyLiveKeys.length > 0 ? `，同步本地修改 ${liveDiffBefore.dirtyLiveKeys.length} 篇` : ''}）。`,
         `- **涉及范围**：${scopeParts.join('、')}`,
         `- **回档锚点**：分支 \`${branchName}\`，Commit \`${commitHash}\`（基线 \`${origBranch}@${repo.headCommit}\`，未推送远端 \`main\`）`,

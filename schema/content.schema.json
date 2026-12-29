@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/heyMeons/meon-studio/schemas/content.schema.json",
-  "title": "Meon Studio Unified 4-Track Content Frontmatter (Astro Content Collections Compatible)",
+  "$id": "https://github.com/heyMeons/Meonode/schemas/content.schema.json",
+  "title": "Meonode Unified 4-Track Content Frontmatter (Astro Content Collections Compatible)",
   "type": "object",
   "required": ["collection", "slug", "title", "summary", "tags"],
   "properties": {

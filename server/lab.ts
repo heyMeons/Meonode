@@ -786,7 +786,7 @@ export function seedLabSlidesIfNeeded(): void {
       seedSlides = parseSlideListFromJsonFile(SITE_LAB_SLIDES_PATH);
     } catch (err) {
       console.warn(
-        '[meon-studio/lab] Failed to parse site lab-slides.json during seed, falling back to defaults:',
+        '[meonode/lab] Failed to parse site lab-slides.json during seed, falling back to defaults:',
         err
       );
     }
@@ -842,7 +842,7 @@ export function listLabSlides(): LabSlideConfig[] {
       );
       slides.push(toCanonicalSlide(slide));
     } catch (err) {
-      console.warn(`[meon-studio/lab] Skipping malformed row ${row.id}:`, err);
+      console.warn(`[meonode/lab] Skipping malformed row ${row.id}:`, err);
     }
   }
   return sortSlidesCanonical(slides);

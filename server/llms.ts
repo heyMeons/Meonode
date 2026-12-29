@@ -34,7 +34,7 @@ const FALLBACK_PROFILE_CONFIG: ProfileLlmsConfig = {
   siteUrl: TARGET_SITE_URL || 'https://example.com',
   location: 'Remote',
   philosophy: 'Quiet interfaces, local-first workflows.',
-  summary: 'Curated portfolio and engineering publications managed by Meon Studio.',
+  summary: 'Curated portfolio and engineering publications managed by Meonode.',
   career: [],
   sanitizationStatement: [
     'All published entries are reviewed and sanitized for public disclosure.',
@@ -197,7 +197,7 @@ export function generateAndWriteLlms(options: LlmsGenerateOptions = {}): LlmsExp
             return `- [${r.title}](${baseSiteUrl}/studio-content/${r.collection}/${r.slug}/${entry}) (${r.collection} · ${r.date_label || '—'})`;
           })
           .join('\n')
-      : '- 精选项目正通过 Meon Studio 持续筛选并按批次发布上线。';
+      : '- 精选项目正通过 Meonode 持续筛选并按批次发布上线。';
 
   const clientsStatLine =
     clientsApprox > 0 ? `\n- 关联组织与合作方：${clientsApprox} 个` : '';
@@ -206,7 +206,7 @@ export function generateAndWriteLlms(options: LlmsGenerateOptions = {}): LlmsExp
 
 > ${cfg.summary}
 > 坐标：${cfg.location}｜设计理念：${cfg.philosophy}
-> 本文件由 Meon Studio 统一自动生成，作为面向 AI 与外部访问者的权威公开档案。
+> 本文件由 Meonode 统一自动生成，作为面向 AI 与外部访问者的权威公开档案。
 
 ## 核心履历
 ${careerBlock}
@@ -216,7 +216,7 @@ ${careerBlock}
 - 思考文章（Articles）：${articles.length} 篇
 - AI & Motion Lab（开源与活代码）：${lab.length} 项${clientsStatLine}
 
-## 精选项目案例（由 Meon Studio 标记精选同步）
+## 精选项目案例（由 Meonode 标记精选同步）
 ${featuredLines}
 
 ## 脱敏与保密声明
@@ -232,7 +232,7 @@ ${sanitizationBlock}
             return `- [${r.collection}] ${r.title} (${r.date_label || '—'}${r.taxonomy ? ' · ' + r.taxonomy : ''}) — ${shortSum || r.slug}`;
           })
           .join('\n')
-      : '- 暂无已上线条目，内容正通过 Meon Studio 审阅后按批次发布。';
+      : '- 暂无已上线条目，内容正通过 Meonode 审阅后按批次发布。';
 
   const llmsFull = `${llms}\n## 全部已公开项目案例与内容索引（${rows.length} 条）\n${allCatalogLines}\n`;
 
@@ -244,7 +244,7 @@ ${sanitizationBlock}
   ];
   for (const pat of piiGuardPatterns) {
     if (pat.test(llms) || pat.test(llmsFull)) {
-      throw new Error(`[meon-studio/llms] Guard check failed on llms export for pattern ${pat}`);
+      throw new Error(`[meonode/llms] Guard check failed on llms export for pattern ${pat}`);
     }
   }
 

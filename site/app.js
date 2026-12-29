@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Meon Studio Product Site v2 — Motion & Interaction Engine
+   Meonode Product Site — Motion & Interaction Engine
    Zero external CDN dependencies. 100% offline-capable native JavaScript.
    100% Redacted Fixture Dataset.
    ========================================================================== */
@@ -10,8 +10,8 @@
      1. Centralized Config, Links & Copy Buttons
      ------------------------------------------------------------------------ */
   const SITE_CONFIG = Object.freeze({
-    downloadUrl: "https://github.com/heyMeons/meon-studio/releases",
-    repoUrl: "https://github.com/heyMeons/meon-studio",
+    downloadUrl: "https://github.com/heyMeons/Meonode/releases",
+    repoUrl: "https://github.com/heyMeons/Meonode",
     skillRepoUrl: "https://github.com/heyMeons/meon-portfolio-case",
   });
 
@@ -1485,7 +1485,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Hero Meon Studio Workbench ([data-workbench])
+     5. Hero Meonode Workbench ([data-workbench])
      Live Auto-Demo Command Palette + Seamless Manual Takeover
      ------------------------------------------------------------------------ */
   const WORKBENCH_ARTICLES = {
