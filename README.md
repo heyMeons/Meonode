@@ -343,3 +343,6 @@ python3 -m http.server 8080 --directory ./site
 ---
 
 <p align="right"><sub>Made by Meon · <a href="https://meon.uno">meon.uno</a></sub></p>
+---
+
+Made by **[Meon (吴迪)](https://meon.uno/)** · [Meon Lab](https://meon.uno/lab/) · [Clients](https://meon.uno/clients/)
